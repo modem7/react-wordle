@@ -1,78 +1,90 @@
-# React Wordle
+# react-wordle
 
 ![Docker Pulls](https://img.shields.io/docker/pulls/modem7/wordle)
 ![Docker Image Size (tag)](https://img.shields.io/docker/image-size/modem7/wordle/latest)
-[![Build Status](https://drone.modem7.com/api/badges/modem7/react-wordle/status.svg)](https://drone.modem7.com/modem7/react-wordle)
-[![GitHub last commit](https://img.shields.io/github/last-commit/modem7/react-wordle)](react-wordle)
-![GitHub Workflow Status](https://img.shields.io/github/workflow/status/modem7/react-wordle/React%20app%20deployement?label=gh%20pages)
+[![CI](https://github.com/modem7/react-wordle/actions/workflows/ci.yml/badge.svg)](https://github.com/modem7/react-wordle/actions/workflows/ci.yml)
+[![GitHub last commit](https://img.shields.io/github/last-commit/modem7/react-wordle)](https://github.com/modem7/react-wordle/commits/master)
 
-This is a clone project of the popular word guessing game we all know and love. Made using React, Typescript, and Tailwind.
+Reactle, a Dockerised daily word game built with React, TypeScript, Vite and Tailwind CSS.
 
-Modified by [modem7](https://github.com/modem7) for github-pages. 
+[**Play it online**](https://modem7.github.io/react-wordle/)
 
-[**Try it out!**](https://modem7.github.io/react-wordle/)
+---
 
-# Breaking changes note
-This repo has now been merged with the old Worlde repo which had the old NYT container. 
+## Run with Docker
 
-The reasoning for this is to lower maintenance across multiple repos and reduce build time. 
-
-There is also a [Github pages](https://modem7.github.io/react-wordle/) version of "latest".
-
-As such, there is a new configuration: 
-
-## Latest
-This is a new version of Wordle, created by [cwackerfuss](https://github.com/cwackerfuss/react-wordle), and as such, it will not match with the latest "Word of the day". 
-
-Please see the configuration below to set this up. 
-
-## Legacy
-This is the original Worlde, cloned from the orignal website, and shunted into an Nginx container. This is as close as you'll get to the NYT version, and it should be in line with the latest word of the day. 
-
-This will not be updated, except for security updates and Nginx updates.
-
-Please see the configuration below to set this up.
-
-# Configuration
-
-## Latest
-Note: Sharing feature requires this to be hosted via https as per [#331](https://github.com/cwackerfuss/react-wordle/issues/331#issuecomment-1073155476).
+The image is [`modem7/wordle`](https://hub.docker.com/r/modem7/wordle). The game is served on port 8080.
 
 ```yaml
-version: "2.4"
-
 services:
-
   wordle:
     image: modem7/wordle:latest
-    container_name: Wordle
+    container_name: wordle
     ports:
-      - 80:8080
+      - 8080:8080
+    restart: unless-stopped
 ```
 
-## Legacy
+Then open <http://localhost:8080>. Sharing results needs the game to be served over HTTPS (or from `localhost`).
 
-```yaml
-version: "2.4"
+Images are not currently published automatically, so the image on Docker Hub can be older than the code here. To run the current code, build it yourself:
 
-services:
-
-  wordle:
-    image: modem7/wordle:legacy
-    container_name: Wordle
-    ports:
-      - 80:80
+```bash
+docker build -f docker/Dockerfile -t wordle .
+docker run --rm -p 8080:8080 wordle
 ```
 
-# Tags
-| Tag | Description |
-| :----: | --- |
-| latest | Latest version |
-| legacy | Legacy version |
+A container built from this code runs as the non-root user with uid 101 (it was 1001 before).
 
-## Project Screenshot
+The `modem7/wordle:legacy` tag is no longer updated.
 
-![image](https://user-images.githubusercontent.com/4349962/158677511-50faa60b-26a1-4880-a580-b433389f03aa.png)
+---
 
-## Original Project
-[Cwackerfuss/React-Wordle](https://github.com/cwackerfuss/react-wordle)
+## Build settings
+
+These are read when the app is built, not when the container starts. Set them in the `.env` file in the repo root before building, or as environment variables for `npm run build`. `.env` is committed to this public repo, so never put a secret in it.
+
+| Variable | Purpose | When unset |
+|---|---|---|
+| `REACT_APP_GAME_NAME` | Game title | `Reactle` |
+| `REACT_APP_GAME_DESCRIPTION` | Page description | `A daily word puzzle` |
+| `REACT_APP_LOCALE_STRING` | Locale used to change the case of letters | The default case rules |
+| `REACT_APP_GOOGLE_MEASUREMENT_ID` | Google Analytics measurement ID | No Google Analytics |
+| `REACT_APP_PLAUSIBLE_DOMAIN` | Plausible Analytics domain | No Plausible |
+
+The analytics settings apply to production builds only.
+
+---
+
+## Develop
+
+You need Node.js 26.
+
+```bash
+npm ci
+npm run dev
+```
+
+The development server serves the game under `/react-wordle/`.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm test` | Run the tests |
+| `npm run typecheck` | Check types |
+| `npm run lint` | Check formatting |
+| `npm run fix` | Fix formatting |
+| `npm run build` | Build into `build/` |
+| `npm run preview` | Serve the built app |
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## Licence and credits
+
+[MIT](LICENSE). Based on [react-wordle](https://github.com/cwackerfuss/react-wordle) by cwackerfuss.

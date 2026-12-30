@@ -1,10 +1,9 @@
 import './App.css'
 
-import { ClockIcon } from '@heroicons/react/outline'
+import { ClockIcon } from '@heroicons/react/24/outline'
 import { format } from 'date-fns'
 import { default as GraphemeSplitter } from 'grapheme-splitter'
 import { useEffect, useState } from 'react'
-import Div100vh from 'react-div-100vh'
 
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { Grid } from './components/grid/Grid'
@@ -76,8 +75,8 @@ function App() {
     localStorage.getItem('theme')
       ? localStorage.getItem('theme') === 'dark'
       : prefersDarkMode
-      ? true
-      : false
+        ? true
+        : false
   )
   const [isHighContrastMode, setIsHighContrastMode] = useState(
     getStoredIsHighContrastMode()
@@ -182,9 +181,12 @@ function App() {
     }
 
     if (isGameLost) {
-      setTimeout(() => {
-        setIsStatsModalOpen(true)
-      }, (solution.length + 1) * REVEAL_TIME_MS)
+      setTimeout(
+        () => {
+          setIsStatsModalOpen(true)
+        },
+        (solution.length + 1) * REVEAL_TIME_MS
+      )
     }
   }, [isGameWon, isGameLost, showSuccessAlert])
 
@@ -272,7 +274,7 @@ function App() {
   }
 
   return (
-    <Div100vh>
+    <div className="app-height">
       <div className="flex h-full flex-col">
         <Navbar
           setIsInfoModalOpen={setIsInfoModalOpen}
@@ -283,14 +285,17 @@ function App() {
 
         {!isLatestGame && (
           <div className="flex items-center justify-center">
-            <ClockIcon className="h-6 w-6 stroke-gray-600 dark:stroke-gray-300" />
+            <ClockIcon
+              strokeWidth={2}
+              className="h-6 w-6 stroke-gray-600 dark:stroke-gray-300"
+            />
             <p className="text-base text-gray-600 dark:text-gray-300">
               {format(gameDate, 'd MMMM yyyy', { locale: DATE_LOCALE })}
             </p>
           </div>
         )}
 
-        <div className="mx-auto flex w-full grow flex-col px-1 pt-2 pb-8 sm:px-6 md:max-w-7xl lg:px-8 short:pb-2 short:pt-2">
+        <div className="mx-auto flex w-full grow flex-col px-1 pb-8 pt-2 sm:px-6 md:max-w-7xl lg:px-8 short:pb-2 short:pt-2">
           <div className="flex grow flex-col justify-center pb-6 short:pb-2">
             <Grid
               solution={solution}
@@ -362,7 +367,7 @@ function App() {
           <AlertContainer />
         </div>
       </div>
-    </Div100vh>
+    </div>
   )
 }
 

@@ -1,27 +1,125 @@
-import { render, screen } from '@testing-library/react'
-import React from 'react'
+import { fireEvent, render, screen } from '@testing-library/react'
 
 import App from './App'
 import { GAME_TITLE } from './constants/strings'
+import { AlertProvider } from './context/AlertContext'
+import { solution, solutionIndex } from './lib/words'
 
-beforeEach(() => {
+const mockColorScheme = (prefersDark: boolean) => {
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
-    value: jest.fn().mockImplementation((query) => ({
-      matches: false,
+    value: vi.fn().mockImplementation((query) => ({
+      matches: prefersDark,
       media: query,
       onchange: null,
-      addListener: jest.fn(), // deprecated
-      removeListener: jest.fn(), // deprecated
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-      dispatchEvent: jest.fn(),
+      addListener: vi.fn(), // deprecated
+      removeListener: vi.fn(), // deprecated
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
     })),
   })
+}
+
+const renderApp = () =>
+  render(
+    <AlertProvider>
+      <App />
+    </AlertProvider>
+  )
+
+const letters = (container: HTMLElement) =>
+  Array.from(
+    container.querySelectorAll('.letter-container'),
+    (cell) => cell.textContent
+  ).join('')
+
+const saveTodaysGame = (guesses: string[]) =>
+  localStorage.setItem('gameState', JSON.stringify({ guesses, solution }))
+
+beforeEach(() => {
+  localStorage.clear()
+  document.documentElement.className = ''
+  mockColorScheme(false)
 })
 
 test('renders App component', () => {
-  render(<App />)
-  const linkElement = screen.getByText(GAME_TITLE)
-  expect(linkElement).toBeInTheDocument()
+  renderApp()
+
+  expect(screen.getByText(GAME_TITLE)).toBeInTheDocument()
+})
+
+test('a saved dark theme wins over a light system preference', () => {
+  localStorage.setItem('theme', 'dark')
+  renderApp()
+
+  expect(document.documentElement).toHaveClass('dark')
+})
+
+test('a saved light theme wins over a dark system preference', () => {
+  mockColorScheme(true)
+  localStorage.setItem('theme', 'light')
+  renderApp()
+
+  expect(document.documentElement).not.toHaveClass('dark')
+})
+
+test('a saved game for today is restored', () => {
+  saveTodaysGame([solution])
+  const { container } = renderApp()
+
+  expect(letters(container)).toBe(solution)
+  expect(
+    screen.getByRole('button', { name: `${solution[0]} correct` })
+  ).toBeInTheDocument()
+  expect(JSON.parse(localStorage.getItem('gameState')!)).toEqual({
+    guesses: [solution],
+    solution,
+  })
+})
+
+test('a saved hard mode is enforced', async () => {
+  // the saved guess has the first four letters in place, and the typed word
+  // does not start with today's first letter, whatever the day
+  const filler = 'QXZJVK'.split('').find((l) => !solution.includes(l))!
+  const word = ['FUZZY', 'CIVIC'].find((w) => w[0] !== solution[0])!
+  localStorage.setItem('gameMode', 'hard')
+  saveTodaysGame([solution.slice(0, 4) + filler])
+  renderApp()
+
+  word.split('').forEach((key) => fireEvent.keyUp(window, { key }))
+  fireEvent.keyUp(window, { code: 'Enter' })
+
+  expect(
+    await screen.findByText(`Must use ${solution[0]} in position 1`)
+  ).toBeVisible()
+})
+
+test('the title and share text default to Reactle', async () => {
+  vi.stubEnv('REACT_APP_GAME_NAME', '')
+  vi.resetModules()
+  const { GAME_TITLE } = await import('./constants/strings')
+  const { shareStatus } = await import('./lib/share')
+  const writeText = vi.fn(() => Promise.resolve())
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: { writeText },
+  })
+
+  shareStatus(
+    'CRANE',
+    ['CRANE'],
+    false,
+    false,
+    false,
+    false,
+    () => {},
+    () => {}
+  )
+
+  expect(GAME_TITLE).toBe('Reactle')
+  expect(writeText).toHaveBeenCalledWith(
+    `Reactle ${solutionIndex} 1/6\n\n🟩🟩🟩🟩🟩`
+  )
+  vi.unstubAllEnvs()
 })

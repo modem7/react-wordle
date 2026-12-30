@@ -1,4 +1,4 @@
-import { ClockIcon, ShareIcon } from '@heroicons/react/outline'
+import { ClockIcon, ShareIcon } from '@heroicons/react/24/outline'
 import { format } from 'date-fns'
 import Countdown from 'react-countdown'
 
@@ -88,7 +88,7 @@ export const StatsModal = ({
         numberOfGuessesMade={numberOfGuessesMade}
       />
       {(isGameLost || isGameWon) && (
-        <div className="mt-5 columns-2 items-center items-stretch justify-center text-center dark:text-white sm:mt-6">
+        <div className="mt-5 columns-2 items-center items-stretch justify-center text-center sm:mt-6 dark:text-white">
           <div className="inline-block w-full text-left">
             {(!ENABLE_ARCHIVED_GAMES || isLatestGame) && (
               <div>
@@ -102,8 +102,11 @@ export const StatsModal = ({
             )}
             {ENABLE_ARCHIVED_GAMES && !isLatestGame && (
               <div className="mt-2 inline-flex">
-                <ClockIcon className="mr-1 mt-2 mt-1 h-5 w-5 stroke-black dark:stroke-white" />
-                <div className="mt-1 ml-1 text-center text-sm sm:text-base">
+                <ClockIcon
+                  strokeWidth={2}
+                  className="mr-1 mt-1 h-5 w-5 stroke-black dark:stroke-white"
+                />
+                <div className="ml-1 mt-1 text-center text-sm sm:text-base">
                   <strong>{ARCHIVE_GAMEDATE_TEXT}:</strong>
                   <br />
                   {format(solutionGameDate, 'd MMMM yyyy', {
@@ -130,7 +133,10 @@ export const StatsModal = ({
                 )
               }}
             >
-              <ShareIcon className="mr-2 h-6 w-6 cursor-pointer dark:stroke-white" />
+              <ShareIcon
+                strokeWidth={2}
+                className="mr-2 h-6 w-6 cursor-pointer dark:stroke-white"
+              />
               {SHARE_TEXT}
             </button>
           </div>
@@ -138,7 +144,7 @@ export const StatsModal = ({
       )}
       {ENABLE_MIGRATE_STATS && (
         <div>
-          <hr className="mt-4 -mb-4 border-gray-500" />
+          <hr className="-mb-4 mt-4 border-gray-500" />
           <MigrationIntro handleMigrateStatsButton={handleMigrateStatsButton} />
         </div>
       )}

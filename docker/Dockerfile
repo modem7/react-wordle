@@ -1,22 +1,17 @@
 # syntax = docker/dockerfile:1
 
-FROM node:18.12.1-alpine3.15 AS node_modules
+# The build output is static files, so build on the host's own platform
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 WORKDIR /app
 COPY package-lock.json package.json ./
-RUN npm install
+RUN npm ci
 COPY . .
-
-FROM node_modules AS prod_builder
 RUN npm run build
 
 ## Production image
-FROM nginx:1.24.0-alpine AS prod
-COPY docker/etc/nginx/nginx.conf /etc/nginx/nginx.conf
+# Runs as the image's own non-root user
+FROM nginxinc/nginx-unprivileged:1.30.6-alpine AS prod
 COPY docker/etc/nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
-RUN mkdir /usr/share/nginx/html/react-wordle
-COPY --from=prod_builder /app/build /usr/share/nginx/html/react-wordle
-COPY docker/build_system.sh .
-RUN ./build_system.sh && rm ./build_system.sh
+COPY --from=build /app/build /usr/share/nginx/html/react-wordle
 # port use by Nginx within docker network.
 EXPOSE 8080
-USER reactle

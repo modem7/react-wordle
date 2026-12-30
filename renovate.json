@@ -1,10 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base"],
-  "assignees": ["modem7"],
-  "labels": ["dependencies"],
-  "timezone": ["Europe/London"],
-  "npm": {
-    "enabled": false
-  }
+  "extends": ["github>modem7/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Tailwind stays on 3 until it is replaced",
+      "matchPackageNames": ["tailwindcss"],
+      "allowedVersions": "<4"
+    },
+    {
+      "description": "ua-parser-js 2.x is AGPL",
+      "matchPackageNames": ["ua-parser-js"],
+      "allowedVersions": "<2"
+    },
+    {
+      "description": "grapheme-splitter defines how words are split: held until checked by hand",
+      "matchPackageNames": ["grapheme-splitter"],
+      "allowedVersions": "1.0.4"
+    }
+  ]
 }
