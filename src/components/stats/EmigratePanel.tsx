@@ -1,4 +1,4 @@
-import { DuplicateIcon } from '@heroicons/react/outline'
+import { Square2StackIcon } from '@heroicons/react/24/outline'
 import { useState } from 'react'
 
 import { copyTextToClipboard } from '../../lib/clipboard'
@@ -45,11 +45,13 @@ export const EmigratePanel = () => {
         disabled={!isCopyButtonEnabled}
         onClick={copyEmigrationCodeToClipboard}
         type="button"
-        className="mt-2 inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-left text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:border-gray-200
-          disabled:bg-white disabled:text-gray-900 disabled:focus:outline-none disabled:dark:border-gray-600 disabled:dark:bg-gray-800 disabled:dark:text-gray-400 sm:text-sm"
+        className="mt-2 inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-left text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:border-gray-200 disabled:bg-white disabled:text-gray-900 disabled:focus:outline-none disabled:dark:border-gray-600 disabled:dark:bg-gray-800 disabled:dark:text-gray-400 sm:text-sm"
       >
         {isCopyButtonEnabled && (
-          <DuplicateIcon className="mr-2 h-6 w-6 cursor-pointer dark:stroke-white" />
+          <Square2StackIcon
+            strokeWidth={2}
+            className="mr-2 h-6 w-6 cursor-pointer dark:stroke-white"
+          />
         )}
         {copyButtonText}
       </button>
