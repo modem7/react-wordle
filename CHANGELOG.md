@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
  
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
-## Unreleased
+## 2.0.0 (2026-12-30)
 
 ### Changed
 - Moved from Create React App to Vite, React 19 and Vitest

@@ -85,11 +85,15 @@ jobs:
         with:
           persist-credentials: false
 
+      # A login for this registry only: TRIVY_PASSWORD would be offered to every registry.
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       # Both platforms install the same packages, so one is scanned.
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        env:
-          TRIVY_USERNAME: ${{ github.actor }}
-          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         with:
           image-ref: ghcr.io/modem7/wordle@${{ needs.build.outputs.digest }}
           scanners: vuln
