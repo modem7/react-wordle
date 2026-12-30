@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
  
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## Unreleased
+
+### Changed
+- Test and type packages moved to `devDependencies`
+
+### Added
+- Tests for sharing on a phone, a new player's statistics, reloading a lost game and the in-app browser warning
+
+### Fixed
+- Copying the transfer code says "Copied!" only if the copy worked
+- The transfer text boxes and the date picker arrows have names for screen readers
+- Today's histogram bar has a dark edge in the light high-contrast theme
+- Typing with a window open no longer adds letters to the board
+- A key press dragged off an on-screen key no longer leaves it focused
+- Older Safari (below 15.4) no longer outlines a window's text when tapped
+
 ## 2.0.0 (2026-12-30)
 
 ### Changed

@@ -78,6 +78,11 @@
   outline: none;
 }
 
+/* apart from the rule above, which older Safari drops as a whole */
+.body[data-pointer]:focus {
+  outline: none;
+}
+
 .fadeEnter {
   transition: opacity 0.3s ease-out;
 }

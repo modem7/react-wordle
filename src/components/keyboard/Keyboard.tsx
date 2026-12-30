@@ -39,13 +39,17 @@ export const Keyboard = ({
 
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
+      // the board is out of reach behind a modal, even if focus has dropped
+      // to the page
+      if (document.querySelector('[role="dialog"]')) {
+        return
+      }
       if (e.code === 'Enter') {
         // Enter on a control activates that control, it does not submit
         const onControl =
           e.target instanceof Element &&
           e.target.closest('button, a, input, textarea')
-        // nor with a modal open, even if focus has dropped to the page
-        if (!onControl && !document.querySelector('[role="dialog"]')) {
+        if (!onControl) {
           onEnter()
         }
       } else if (e.code === 'Backspace') {

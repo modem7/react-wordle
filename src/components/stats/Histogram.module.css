@@ -32,3 +32,8 @@
 .today {
   background-color: var(--correct);
 }
+
+/* the light theme's high-contrast orange is faint on white, so edge the bar */
+:global(.high-contrast:not(.dark)) .today {
+  box-shadow: inset 0 0 0 1px var(--correct-text);
+}

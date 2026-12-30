@@ -7,18 +7,25 @@ const fallbackCopyTextToClipboard = (text: string) => {
   document.body.appendChild(textArea)
   textArea.focus()
   textArea.select()
+  let isCopied = false
   try {
-    document.execCommand('copy')
+    isCopied = document.execCommand('copy')
   } catch (err) {
     console.error('Fallback: Oops, unable to copy', err)
   }
   document.body.removeChild(textArea)
+  return isCopied
 }
 
-export const copyTextToClipboard = (text: string) => {
+// resolves to whether the text reached the clipboard
+export const copyTextToClipboard = async (text: string) => {
   if (!navigator.clipboard) {
-    fallbackCopyTextToClipboard(text)
-    return
+    return fallbackCopyTextToClipboard(text)
   }
-  navigator.clipboard.writeText(text)
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return false
+  }
 }
