@@ -197,7 +197,7 @@
   }
 }
 
-@media (max-height: 650px) {
+@media (max-height: 720px) {
   .tile {
     width: 44px;
     height: 50px;
@@ -205,7 +205,7 @@
   }
 }
 
-@media (max-height: 560px) {
+@media (max-height: 590px) {
   .tile {
     width: 40px;
     height: 46px;
@@ -213,7 +213,7 @@
   }
 }
 
-@media (max-height: 490px) {
+@media (max-height: 525px) {
   .tile {
     width: 36px;
     height: 40px;

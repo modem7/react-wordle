@@ -13,10 +13,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - New "departure board" look, with flap tiles; Tailwind replaced by CSS Modules
 - New visitors get the dark theme; a saved choice still wins
 - Shared results use 🟥 ⬜ ⬛ (high contrast 🟧 🟦 ⬛), whatever the theme
+- Tiles shrink a little at slightly taller screen heights
 - New icons
 
 ### Added
 - Reduced motion support, screen reader tile states and keyboard-only play
+- A key under the board saying what each tile colour means
 
 ### Removed
 - The `legacy` game and its image builds
