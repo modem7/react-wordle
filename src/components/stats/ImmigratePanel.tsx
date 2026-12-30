@@ -71,7 +71,7 @@ export const ImmigratePanel = () => {
 
   return (
     <div className={styles.panel}>
-      <label htmlFor="message" className={styles.label}>
+      <label htmlFor="immigration-code" className={styles.label}>
         Paste your migration code:
       </label>
       <textarea

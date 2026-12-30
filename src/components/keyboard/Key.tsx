@@ -42,6 +42,15 @@ export const Key = ({
     blurOnPointer(event)
   }
 
+  // a press dragged off the key never clicks, so would leave it focused
+  const handleMouseLeave: React.MouseEventHandler<HTMLButtonElement> = (
+    event
+  ) => {
+    if (event.buttons > 0) {
+      event.currentTarget.blur()
+    }
+  }
+
   return (
     <button
       type="button"
@@ -49,6 +58,7 @@ export const Key = ({
       aria-label={`${value}${status ? ' ' + status : ''}`}
       className={classes}
       onClick={handleClick}
+      onMouseLeave={handleMouseLeave}
     >
       {children || value}
     </button>

@@ -23,6 +23,10 @@ export const NEW_WORD_TEXT = 'New word in'
 export const SHARE_TEXT = 'Share'
 export const SHARE_FAILURE_TEXT =
   'Unable to share the results. This feature is available only in secure contexts (HTTPS), in some or all supporting browsers.'
+export const COPY_FAILURE_TEXT =
+  'Could not copy. Select the code and copy it by hand.'
+export const PREVIOUS_MONTH_TEXT = 'Previous month'
+export const NEXT_MONTH_TEXT = 'Next month'
 export const MIGRATE_BUTTON_TEXT = 'Transfer'
 export const MIGRATE_DESCRIPTION_TEXT =
   'Click here to transfer your statistics to a new device.'

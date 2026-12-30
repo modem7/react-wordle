@@ -8,7 +8,12 @@ import {
 import userEvent from '@testing-library/user-event'
 
 import App from './App'
-import { GAME_TITLE } from './constants/strings'
+import {
+  COPY_FAILURE_TEXT,
+  CORRECT_WORD_MESSAGE,
+  DISCOURAGE_INAPP_BROWSER_TEXT,
+  GAME_TITLE,
+} from './constants/strings'
 import { AlertProvider } from './context/AlertContext'
 import { solution, solutionIndex } from './lib/words'
 
@@ -365,4 +370,121 @@ test('a key under the board says what each tile colour means', () => {
       .getAllByRole('listitem')
       .map((item) => item.textContent)
   ).toEqual(['Right spot', 'Wrong spot', 'Not in word'])
+})
+
+const openOldDevicePanel = async (writeText: () => Promise<void>) => {
+  const user = userEvent.setup()
+  // after setup(), which installs its own clipboard
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: { writeText },
+  })
+  saveTodaysGame([])
+  renderApp()
+  await openTransferModal(user, (element) => user.click(element))
+  return user
+}
+
+test('copying the transfer code says so once it is on the clipboard', async () => {
+  const user = await openOldDevicePanel(() => Promise.resolve())
+
+  await user.click(screen.getByRole('button', { name: 'Copy' }))
+
+  expect(await screen.findByRole('button', { name: 'Copied!' })).toBeDisabled()
+})
+
+test('a refused clipboard write is not reported as copied', async () => {
+  const user = await openOldDevicePanel(() => Promise.reject(new Error('no')))
+
+  await user.click(screen.getByRole('button', { name: 'Copy' }))
+
+  expect(await screen.findByText(COPY_FAILURE_TEXT)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Copy' })).toBeEnabled()
+  expect(screen.queryByText('Copied!')).toBeNull()
+})
+
+test('the transfer text areas are named', async () => {
+  const user = await openOldDevicePanel(() => Promise.resolve())
+
+  expect(
+    screen.getByRole('textbox', { name: 'Copy your migration code:' })
+  ).toBeInTheDocument()
+  await user.click(screen.getByRole('radio', { name: 'new device' }))
+  expect(
+    screen.getByRole('textbox', { name: 'Paste your migration code:' })
+  ).toBeInTheDocument()
+})
+
+test('letters do not reach the board behind a modal', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  const { container } = renderApp()
+  fireEvent.keyUp(window, { key: 'a' })
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  await screen.findByRole('dialog')
+  fireEvent.keyUp(document.body, { key: 'q' })
+  expect(letters(container)).toBe('A')
+  fireEvent.keyUp(document.body, { code: 'Backspace' })
+  expect(letters(container)).toBe('A')
+})
+
+test('a key press dragged off the key drops focus', () => {
+  saveTodaysGame([])
+  renderApp()
+  const key = screen.getByRole('button', { name: 'Q' })
+
+  // moving over a key with no button held is not a press
+  key.focus()
+  fireEvent.mouseLeave(key, { buttons: 0 })
+  expect(document.activeElement).toBe(key)
+
+  fireEvent.mouseLeave(key, { buttons: 1 })
+  expect(document.activeElement).toBe(document.body)
+})
+
+test('a modal body focused by pointer is marked, to hide its ring', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  const dialog = await screen.findByRole('dialog')
+  const body = dialog.querySelector<HTMLElement>('[class*="body"]')!
+
+  await user.click(body)
+  expect(document.activeElement).toBe(body)
+  expect(body).toHaveAttribute('data-pointer')
+
+  fireEvent.blur(body)
+  expect(body).not.toHaveAttribute('data-pointer')
+
+  // tapping something inside, then tabbing back to the body
+  fireEvent.mouseDown(body.firstElementChild!)
+  fireEvent.keyDown(body.firstElementChild!, { key: 'Tab' })
+  expect(body).not.toHaveAttribute('data-pointer')
+})
+
+test('an ordinary browser gets no in-app warning', async () => {
+  renderApp()
+
+  await expect(
+    screen.findByText(DISCOURAGE_INAPP_BROWSER_TEXT, {}, { timeout: 100 })
+  ).rejects.toThrow()
+})
+
+test('a lost game is still lost after a reload', async () => {
+  const miss = ['FUZZY', 'CIVIC'].find((w) => w !== solution)!
+  saveTodaysGame(Array(6).fill(miss))
+  const { container } = renderApp()
+
+  expect(
+    await screen.findByText(CORRECT_WORD_MESSAGE(solution))
+  ).toBeInTheDocument()
+  expect(letters(container)).toBe(miss.repeat(6))
+  // the statistics open once the rows have been shown
+  expect(
+    await screen.findByRole('dialog', {}, { timeout: 4000 })
+  ).toHaveTextContent('Statistics')
+  fireEvent.keyUp(document.body, { key: 'a' })
+  expect(letters(container)).toBe(miss.repeat(6))
 })

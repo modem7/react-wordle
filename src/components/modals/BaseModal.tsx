@@ -64,7 +64,26 @@ export const BaseModal = ({
                 {title}
               </DialogTitle>
               {/* focusable, so a keyboard can scroll a tall modal */}
-              <div className={styles.body} tabIndex={0}>
+              <div
+                className={styles.body}
+                tabIndex={0}
+                // Safari below 15.4 has no :focus-visible to tell a tap from a
+                // key press
+                onMouseDown={(event) => {
+                  event.currentTarget.dataset.pointer = ''
+                }}
+                // a tap on a child never blurs the body, so Tab clears the mark
+                onKeyDown={(event) => {
+                  if (event.key === 'Tab') {
+                    delete event.currentTarget.dataset.pointer
+                  }
+                }}
+                onBlur={(event) => {
+                  if (event.target === event.currentTarget) {
+                    delete event.currentTarget.dataset.pointer
+                  }
+                }}
+              >
                 {children}
               </div>
             </DialogPanel>

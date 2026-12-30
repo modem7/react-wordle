@@ -12,6 +12,8 @@ import {
   DATEPICKER_CHOOSE_TEXT,
   DATEPICKER_TITLE,
   DATEPICKER_TODAY_TEXT,
+  NEXT_MONTH_TEXT,
+  PREVIOUS_MONTH_TEXT,
 } from '../../constants/strings'
 import { getToday, getYesterday } from '../../lib/dateutils'
 import {
@@ -93,6 +95,7 @@ export const DatePickerModal = ({
                   onClick={decreaseMonth}
                   disabled={prevMonthButtonDisabled}
                   type="button"
+                  aria-label={PREVIOUS_MONTH_TEXT}
                   className={styles.arrow}
                 >
                   <ChevronLeftIcon
@@ -105,6 +108,7 @@ export const DatePickerModal = ({
                   onClick={increaseMonth}
                   disabled={nextMonthButtonDisabled}
                   type="button"
+                  aria-label={NEXT_MONTH_TEXT}
                   className={styles.arrow}
                 >
                   <ChevronRightIcon
