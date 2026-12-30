@@ -1,16 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
+    <script id="saved-theme">
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.remove('dark')
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" href="/react-wordle/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#2a2e33" />
     <meta name="description" content="A daily word puzzle" />
     <link rel="apple-touch-icon" href="/react-wordle/logo192.png" />
     <link rel="manifest" href="/react-wordle/manifest.json" />
     <title>Reactle</title>
-    <script type="module" crossorigin src="/react-wordle/assets/index-DBuTyxxF.js"></script>
-    <link rel="stylesheet" crossorigin href="/react-wordle/assets/index-HiHTT_pE.css">
+    <script type="module" crossorigin src="/react-wordle/assets/index-rYK2sGBe.js"></script>
+    <link rel="stylesheet" crossorigin href="/react-wordle/assets/index-Bb7VpDCD.css">
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
