@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - New icons
 
 ### Added
+- Signed multi-arch images (amd64, arm64) with an SBOM and provenance, published on each release tag to Docker Hub and GHCR
 - Reduced motion support, screen reader tile states and keyboard-only play
 
 ### Removed

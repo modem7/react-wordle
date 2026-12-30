@@ -13,7 +13,7 @@ Reactle, a Dockerised daily word game built with React, TypeScript, Vite and CSS
 
 ## Run with Docker
 
-The image is [`modem7/wordle`](https://hub.docker.com/r/modem7/wordle). The game is served on port 8080.
+The image is [`modem7/wordle`](https://hub.docker.com/r/modem7/wordle), also published as `ghcr.io/modem7/wordle`, for amd64 and arm64. The game is served on port 8080.
 
 ```yaml
 services:
@@ -27,7 +27,7 @@ services:
 
 Then open <http://localhost:8080>. Sharing results needs the game to be served over HTTPS (or from `localhost`).
 
-Images are not currently published automatically, so the image on Docker Hub can be older than the code here. To run the current code, build it yourself:
+`latest` is the newest release, and each release also has its version as a tag, such as `2.0.0`. To run unreleased code, build it yourself:
 
 ```bash
 docker build -f docker/Dockerfile -t wordle .
@@ -37,6 +37,16 @@ docker run --rm -p 8080:8080 wordle
 A container built from this code runs as the non-root user with uid 101 (it was 1001 before).
 
 The `modem7/wordle:legacy` tag is no longer updated.
+
+### Check the signature
+
+Each release is signed with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) by the release workflow, and carries an SBOM and build provenance.
+
+```bash
+cosign verify modem7/wordle:latest \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/modem7/react-wordle/\.github/workflows/release\.yml@refs/tags/v'
+```
 
 ---
 
@@ -76,6 +86,14 @@ The development server serves the game under `/react-wordle/`.
 | `npm run fix` | Fix formatting |
 | `npm run build` | Build into `build/` |
 | `npm run preview` | Serve the built app |
+
+---
+
+## Release
+
+Push a tag named `v<version>`, such as `v2.0.1`. The release workflow runs the checks, scans the image with Trivy, stops on a high or critical vulnerability that has a fix, then publishes, signs and updates the Docker Hub description. A tag with a suffix, such as `v2.1.0-rc.1`, leaves `latest` and the description as they are.
+
+It needs two repository secrets: `DOCKER_USERNAME`, and `DOCKER_PASSWORD`, a Docker Hub access token with read, write and delete access (updating the description needs all three).
 
 ---
 
