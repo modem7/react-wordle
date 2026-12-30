@@ -195,7 +195,19 @@ svg.cursor-pointer:hover {
   }
 }
 
+/* full height; browsers without dvh use the first value */
+.app-height {
+  height: 100vh;
+  height: 100dvh;
+}
+
 /* Date picker */
+
+/* screen reader text; the library CSS that hides it is not loaded */
+.react-datepicker__sr-only,
+.react-datepicker__aria-live {
+  @apply sr-only;
+}
 
 .react-datepicker {
   @apply h-72;

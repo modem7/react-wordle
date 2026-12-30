@@ -3,7 +3,8 @@ import forms from '@tailwindcss/forms'
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
-  darkMode: 'class',
+  // plain `.dark .x` selectors: old browsers drop rules that use `:is()`
+  darkMode: ['variant', '.dark &'],
   theme: {
     extend: {
       // the Tailwind 3.0 stack; later 3.x releases shorten it

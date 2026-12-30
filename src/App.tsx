@@ -274,7 +274,7 @@ function App() {
   }
 
   return (
-    <div className="h-[100dvh]">
+    <div className="app-height">
       <div className="flex h-full flex-col">
         <Navbar
           setIsInfoModalOpen={setIsInfoModalOpen}

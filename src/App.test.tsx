@@ -37,12 +37,6 @@ const letters = (container: HTMLElement) =>
 const saveTodaysGame = (guesses: string[]) =>
   localStorage.setItem('gameState', JSON.stringify({ guesses, solution }))
 
-// a valid word that shares no letter with today's word
-const unrelatedWords = () =>
-  ['FUZZY', 'CIVIC', 'MAMMA', 'PUPPY', 'BOBBY', 'KIOSK', 'NINNY'].filter(
-    (word) => !word.split('').some((letter) => solution.includes(letter))
-  )
-
 beforeEach(() => {
   localStorage.clear()
   document.documentElement.className = ''
@@ -85,18 +79,19 @@ test('a saved game for today is restored', () => {
 })
 
 test('a saved hard mode is enforced', async () => {
-  const [word] = unrelatedWords()
-  // the first guess reveals letters of the solution, the second ignores them
-  const first = solution.split('').reverse().join('')
+  // the saved guess has the first four letters in place, and the typed word
+  // does not start with today's first letter, whatever the day
+  const filler = 'QXZJVK'.split('').find((l) => !solution.includes(l))!
+  const word = ['FUZZY', 'CIVIC'].find((w) => w[0] !== solution[0])!
   localStorage.setItem('gameMode', 'hard')
-  saveTodaysGame([first])
+  saveTodaysGame([solution.slice(0, 4) + filler])
   renderApp()
 
   word.split('').forEach((key) => fireEvent.keyUp(window, { key }))
   fireEvent.keyUp(window, { code: 'Enter' })
 
   expect(
-    await screen.findByText(/^(Must use|Guess must contain)/)
+    await screen.findByText(`Must use ${solution[0]} in position 1`)
   ).toBeVisible()
 })
 

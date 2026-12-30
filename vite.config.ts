@@ -5,6 +5,9 @@ import { defineConfig } from 'vitest/config'
 
 const prefix = 'REACT_APP_'
 
+// the oldest browsers the build still supports
+const targets = ['chrome76', 'edge79', 'firefox71', 'safari13']
+
 const escapeHtml = (value: string) =>
   value
     .replace(/&/g, '&amp;')
@@ -71,7 +74,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     base: '/react-wordle/',
     envPrefix: prefix,
-    build: { outDir: 'build' },
+    build: { outDir: 'build', target: targets, cssTarget: targets },
     resolve: {
       alias: { '@/public': path('./public'), '@': path('./src') },
     },
