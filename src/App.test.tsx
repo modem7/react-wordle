@@ -94,6 +94,20 @@ test('closing a modal opened by mouse leaves no header button focused', async ()
   expect(document.activeElement).toBe(document.body)
 })
 
+test('closing a modal opened by keyboard returns focus to its button', async () => {
+  const user = userEvent.setup()
+  renderApp()
+
+  const opener = screen.getByRole('button', { name: 'Statistics' })
+  opener.focus()
+  fireEvent.click(opener, { detail: 0 })
+  await screen.findByRole('dialog')
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+  await waitFor(() => expect(document.activeElement).toBe(opener))
+})
+
 test('a saved game for today is restored', () => {
   saveTodaysGame([solution])
   const { container } = renderApp()

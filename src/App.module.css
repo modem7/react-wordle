@@ -59,13 +59,19 @@
   }
 }
 
-@media (max-height: 650px) {
+/* full-size tiles and keys only just fit between 651px and 700px */
+@media (max-height: 700px) {
   .main {
-    padding-top: 8px;
     padding-bottom: 8px;
   }
 
   .board {
     padding-bottom: 8px;
+  }
+}
+
+@media (max-height: 650px) {
+  .main {
+    padding-top: 8px;
   }
 }
