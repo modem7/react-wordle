@@ -8,3 +8,5 @@ README.md
 build/
 docker/Dockerfile
 node_modules/
+.superpowers/
+legacy/
