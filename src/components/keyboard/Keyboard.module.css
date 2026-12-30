@@ -1,0 +1,108 @@
+.keyboard {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  margin-bottom: 4px;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+/* half a key each side keeps the nine keys as wide as the ten above */
+.inset {
+  padding: 0 5%;
+}
+
+.key {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 56px;
+  margin: 0 2px;
+  border-bottom: 3px solid var(--key-edge);
+  border-radius: 3px;
+  background-color: var(--key);
+  color: var(--key-text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wide {
+  flex-grow: 1.5;
+  font-size: 16px;
+}
+
+.key:active {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+}
+
+.correct {
+  background-color: var(--correct);
+  color: var(--correct-text);
+}
+
+.present {
+  background-color: var(--present);
+  color: var(--present-text);
+}
+
+.absent {
+  background-color: var(--absent);
+  color: var(--absent-text);
+}
+
+.revealing {
+  transition:
+    background-color 0.15s ease-in-out,
+    color 0.15s ease-in-out;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    filter: brightness(0.92);
+  }
+}
+
+@media (max-height: 650px) {
+  .key {
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .wide {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 560px) {
+  .key {
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .wide {
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 490px) {
+  .key {
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .wide {
+    font-size: 13px;
+  }
+}

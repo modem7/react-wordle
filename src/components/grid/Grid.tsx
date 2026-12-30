@@ -1,3 +1,5 @@
+import styles from './Grid.module.css'
+
 import { MAX_CHALLENGES } from '../../constants/settings'
 import { CompletedRow } from './CompletedRow'
 import { CurrentRow } from './CurrentRow'
@@ -24,7 +26,7 @@ export const Grid = ({
       : []
 
   return (
-    <>
+    <div className={styles.board}>
       {guesses.map((guess, i) => (
         <CompletedRow
           key={i}
@@ -39,6 +41,6 @@ export const Grid = ({
       {empties.map((_, i) => (
         <EmptyRow key={i} />
       ))}
-    </>
+    </div>
   )
 }

@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import App from './App'
 import { GAME_TITLE } from './constants/strings'
@@ -62,6 +63,35 @@ test('a saved light theme wins over a dark system preference', () => {
   renderApp()
 
   expect(document.documentElement).not.toHaveClass('dark')
+})
+
+test('a new visitor gets the dark theme', () => {
+  renderApp()
+
+  expect(document.documentElement).toHaveClass('dark')
+})
+
+test('the header icons are named buttons', () => {
+  renderApp()
+
+  for (const name of ['How to play', 'Statistics', 'Settings']) {
+    expect(screen.getByRole('button', { name })).toBeInTheDocument()
+  }
+})
+
+test('closing a modal opened by mouse leaves no header button focused', async () => {
+  const user = userEvent.setup()
+  renderApp()
+
+  const opener = screen.getByRole('button', { name: 'Statistics' })
+  await user.click(opener)
+  await screen.findByRole('dialog')
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  // focus is restored after the dialog has gone
+  await new Promise((resolve) => setTimeout(resolve, 50))
+
+  expect(document.activeElement).toBe(document.body)
 })
 
 test('a saved game for today is restored', () => {

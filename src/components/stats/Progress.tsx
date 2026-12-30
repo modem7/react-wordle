@@ -1,3 +1,5 @@
+import styles from './Histogram.module.css'
+
 import classNames from 'classnames'
 
 type Props = {
@@ -13,15 +15,12 @@ export const Progress = ({
   label,
   isCurrentDayStatRow,
 }: Props) => {
-  const currentRowClass = classNames(
-    'text-xs font-medium text-blue-100 text-center p-0.5',
-    { 'bg-blue-600': isCurrentDayStatRow, 'bg-gray-600': !isCurrentDayStatRow }
-  )
+  const barClass = classNames(styles.bar, isCurrentDayStatRow && styles.today)
   return (
-    <div className="justify-left m-1 flex">
-      <div className="w-2 items-center justify-center">{index + 1}</div>
-      <div className="ml-2 w-full">
-        <div style={{ width: `${8 + size}%` }} className={currentRowClass}>
+    <div className={styles.row}>
+      <div className={styles.index}>{index + 1}</div>
+      <div className={styles.track}>
+        <div style={{ width: `${8 + size}%` }} className={barClass}>
           {label}
         </div>
       </div>

@@ -1,0 +1,33 @@
+.alert {
+  position: fixed;
+  z-index: 20;
+  top: 60px;
+  left: 50%;
+  max-width: 24rem;
+  padding: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: var(--text);
+  color: var(--page);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: auto;
+  transform: translateX(-50%);
+}
+
+.enter {
+  transition: opacity 0.3s ease-out;
+}
+
+.leave {
+  transition: opacity 0.1s ease-in;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.shown {
+  opacity: 1;
+}

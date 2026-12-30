@@ -1,3 +1,5 @@
+import styles from './StatBar.module.css'
+
 import {
   BEST_STREAK_TEXT,
   CURRENT_STREAK_TEXT,
@@ -18,16 +20,16 @@ const StatItem = ({
   value: string | number
 }) => {
   return (
-    <div className="m-1 w-1/4 items-center justify-center dark:text-white">
-      <div className="text-3xl font-bold">{value}</div>
-      <div className="text-xs">{label}</div>
+    <div className={styles.item}>
+      <div className={styles.value}>{value}</div>
+      <div className={styles.label}>{label}</div>
     </div>
   )
 }
 
 export const StatBar = ({ gameStats }: Props) => {
   return (
-    <div className="my-2 flex justify-center">
+    <div className={styles.bar}>
       <StatItem label={TOTAL_TRIES_TEXT} value={gameStats.totalGames} />
       <StatItem label={SUCCESS_RATE_TEXT} value={`${gameStats.successRate}%`} />
       <StatItem label={CURRENT_STREAK_TEXT} value={gameStats.currentStreak} />

@@ -1,3 +1,5 @@
+import styles from './Grid.module.css'
+
 import { getGuessStatuses } from '../../lib/statuses'
 import { unicodeSplit } from '../../lib/words'
 import { Cell } from './Cell'
@@ -13,7 +15,7 @@ export const CompletedRow = ({ solution, guess, isRevealing }: Props) => {
   const splitGuess = unicodeSplit(guess)
 
   return (
-    <div className="mb-1 flex justify-center">
+    <div className={styles.row}>
       {splitGuess.map((letter, i) => (
         <Cell
           key={i}

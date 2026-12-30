@@ -1,0 +1,25 @@
+.text {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.choices {
+  width: 100%;
+  columns: 3;
+  column-gap: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.radio {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}

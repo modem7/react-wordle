@@ -1,4 +1,8 @@
+import buttonStyles from '../button.module.css'
+import styles from './StatsModal.module.css'
+
 import { ClockIcon, ShareIcon } from '@heroicons/react/24/outline'
+import classnames from 'classnames'
 import { format } from 'date-fns'
 import Countdown from 'react-countdown'
 
@@ -78,9 +82,7 @@ export const StatsModal = ({
       handleClose={handleClose}
     >
       <StatBar gameStats={gameStats} />
-      <h4 className="text-lg font-medium leading-6 text-gray-900 dark:text-gray-100">
-        {GUESS_DISTRIBUTION_TEXT}
-      </h4>
+      <h4 className={styles.subtitle}>{GUESS_DISTRIBUTION_TEXT}</h4>
       <Histogram
         isLatestGame={isLatestGame}
         gameStats={gameStats}
@@ -88,25 +90,22 @@ export const StatsModal = ({
         numberOfGuessesMade={numberOfGuessesMade}
       />
       {(isGameLost || isGameWon) && (
-        <div className="mt-5 columns-2 items-center items-stretch justify-center text-center sm:mt-6 dark:text-white">
-          <div className="inline-block w-full text-left">
+        <div className={styles.result}>
+          <div className={styles.next}>
             {(!ENABLE_ARCHIVED_GAMES || isLatestGame) && (
               <div>
                 <h5>{NEW_WORD_TEXT}</h5>
                 <Countdown
-                  className="text-lg font-medium text-gray-900 dark:text-gray-100"
+                  className={styles.countdown}
                   date={tomorrow}
                   daysInHours={true}
                 />
               </div>
             )}
             {ENABLE_ARCHIVED_GAMES && !isLatestGame && (
-              <div className="mt-2 inline-flex">
-                <ClockIcon
-                  strokeWidth={2}
-                  className="mr-1 mt-1 h-5 w-5 stroke-black dark:stroke-white"
-                />
-                <div className="ml-1 mt-1 text-center text-sm sm:text-base">
+              <div className={styles.archive}>
+                <ClockIcon strokeWidth={2} className={styles.clock} />
+                <div className={styles.archiveDate}>
                   <strong>{ARCHIVE_GAMEDATE_TEXT}:</strong>
                   <br />
                   {format(solutionGameDate, 'd MMMM yyyy', {
@@ -119,7 +118,7 @@ export const StatsModal = ({
           <div>
             <button
               type="button"
-              className="mt-2 inline-flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:text-base"
+              className={classnames(buttonStyles.button, buttonStyles.block)}
               onClick={() => {
                 shareStatus(
                   solution,
@@ -133,10 +132,7 @@ export const StatsModal = ({
                 )
               }}
             >
-              <ShareIcon
-                strokeWidth={2}
-                className="mr-2 h-6 w-6 cursor-pointer dark:stroke-white"
-              />
+              <ShareIcon strokeWidth={2} className={buttonStyles.icon} />
               {SHARE_TEXT}
             </button>
           </div>
@@ -144,7 +140,7 @@ export const StatsModal = ({
       )}
       {ENABLE_MIGRATE_STATS && (
         <div>
-          <hr className="-mb-4 mt-4 border-gray-500" />
+          <hr className={styles.divider} />
           <MigrationIntro handleMigrateStatsButton={handleMigrateStatsButton} />
         </div>
       )}

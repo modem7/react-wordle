@@ -1,4 +1,4 @@
-import './App.css'
+import styles from './App.module.css'
 
 import { ClockIcon } from '@heroicons/react/24/outline'
 import { format } from 'date-fns'
@@ -56,9 +56,6 @@ import {
 function App() {
   const isLatestGame = getIsLatestGame()
   const gameDate = getGameDate()
-  const prefersDarkMode = window.matchMedia(
-    '(prefers-color-scheme: dark)'
-  ).matches
 
   const { showError: showErrorAlert, showSuccess: showSuccessAlert } =
     useAlert()
@@ -71,12 +68,9 @@ function App() {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false)
   const [currentRowClass, setCurrentRowClass] = useState('')
   const [isGameLost, setIsGameLost] = useState(false)
+  // dark unless the player chose light
   const [isDarkMode, setIsDarkMode] = useState(
-    localStorage.getItem('theme')
-      ? localStorage.getItem('theme') === 'dark'
-      : prefersDarkMode
-        ? true
-        : false
+    localStorage.getItem('theme') !== 'light'
   )
   const [isHighContrastMode, setIsHighContrastMode] = useState(
     getStoredIsHighContrastMode()
@@ -274,8 +268,8 @@ function App() {
   }
 
   return (
-    <div className="app-height">
-      <div className="flex h-full flex-col">
+    <div className={styles.app}>
+      <div className={styles.column}>
         <Navbar
           setIsInfoModalOpen={setIsInfoModalOpen}
           setIsStatsModalOpen={setIsStatsModalOpen}
@@ -284,19 +278,14 @@ function App() {
         />
 
         {!isLatestGame && (
-          <div className="flex items-center justify-center">
-            <ClockIcon
-              strokeWidth={2}
-              className="h-6 w-6 stroke-gray-600 dark:stroke-gray-300"
-            />
-            <p className="text-base text-gray-600 dark:text-gray-300">
-              {format(gameDate, 'd MMMM yyyy', { locale: DATE_LOCALE })}
-            </p>
+          <div className={styles.gameDate}>
+            <ClockIcon strokeWidth={2} className={styles.clock} />
+            <p>{format(gameDate, 'd MMMM yyyy', { locale: DATE_LOCALE })}</p>
           </div>
         )}
 
-        <div className="mx-auto flex w-full grow flex-col px-1 pb-8 pt-2 sm:px-6 md:max-w-7xl lg:px-8 short:pb-2 short:pt-2">
-          <div className="flex grow flex-col justify-center pb-6 short:pb-2">
+        <div className={styles.main}>
+          <div className={styles.board}>
             <Grid
               solution={solution}
               guesses={guesses}

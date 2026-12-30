@@ -1,0 +1,114 @@
+.root {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+}
+
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 40px 16px;
+}
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  padding: 20px 16px 16px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background-color: var(--panel);
+  color: var(--text);
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+}
+
+.body {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.fadeEnter {
+  transition: opacity 0.3s ease-out;
+}
+
+.fadeLeave {
+  transition: opacity 0.2s ease-in;
+}
+
+.panelEnter {
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+.panelLeave {
+  transition:
+    opacity 0.2s ease-in,
+    transform 0.2s ease-in;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.shown {
+  opacity: 1;
+}
+
+.panelHidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.panelShown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 32px 0;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+
+  .panelHidden {
+    transform: scale(0.95);
+  }
+}

@@ -1,0 +1,32 @@
+.chart {
+  margin: 8px;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  margin: 4px;
+}
+
+.index {
+  width: 8px;
+}
+
+.track {
+  width: 100%;
+  margin-left: 8px;
+}
+
+.bar {
+  padding: 2px;
+  background-color: var(--rule);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.today {
+  background-color: var(--correct);
+  color: var(--correct-text);
+}

@@ -1,0 +1,46 @@
+.subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.result {
+  margin-top: 20px;
+  columns: 2;
+  text-align: center;
+}
+
+.next {
+  display: inline-block;
+  width: 100%;
+  text-align: left;
+}
+
+.countdown {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.archive {
+  display: inline-flex;
+  margin-top: 8px;
+}
+
+.clock {
+  width: 20px;
+  height: 20px;
+  margin: 4px 4px 0 0;
+}
+
+.archiveDate {
+  margin: 4px 0 0 4px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.divider {
+  margin: 16px 0 -16px;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}

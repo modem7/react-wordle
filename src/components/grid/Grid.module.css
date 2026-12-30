@@ -1,0 +1,104 @@
+.board {
+  align-self: center;
+  padding: 4px;
+  border-radius: 3px;
+  background-color: var(--housing);
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 60px;
+  margin: 2px;
+  border-radius: 3px;
+  background-color: var(--tile-empty);
+  color: var(--tile-text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* the flap's hinge, drawn behind the letter */
+.tile::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--hinge);
+}
+
+.letter {
+  position: relative;
+}
+
+.correct {
+  background-color: var(--correct);
+  color: var(--correct-text);
+}
+
+.present {
+  background-color: var(--present);
+  color: var(--present-text);
+}
+
+.absent {
+  background-color: var(--absent);
+  color: var(--absent-text);
+}
+
+.filled {
+  animation: pop 0.35s linear;
+}
+
+.reveal {
+  animation: reveal 0.35s linear backwards;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    background-color: var(--tile-empty);
+    color: var(--tile-text);
+  }
+}
+
+@media (max-height: 650px) {
+  .tile {
+    width: 44px;
+    height: 50px;
+    font-size: 30px;
+  }
+}
+
+@media (max-height: 560px) {
+  .tile {
+    width: 40px;
+    height: 46px;
+    font-size: 26px;
+  }
+}
+
+@media (max-height: 490px) {
+  .tile {
+    width: 36px;
+    height: 40px;
+    font-size: 24px;
+  }
+}
