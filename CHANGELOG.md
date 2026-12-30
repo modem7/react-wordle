@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
  
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
-## Unreleased
+## 2.0.0 (2026-12-30)
 
 ### Changed
 - Moved from Create React App to Vite, React 19 and Vitest
@@ -17,13 +17,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - New icons
 
 ### Added
+- Signed multi-arch images (amd64, arm64) with an SBOM and provenance, published on each release tag to Docker Hub and GHCR
 - Reduced motion support, screen reader tile states and keyboard-only play
 - A key under the board saying what each tile colour means
 
 ### Removed
 - The `legacy` game and its image builds
 - The code of conduct
-- Drone pipelines. Images are not published automatically until a release workflow is added
+- Drone pipelines
 
 ## 2022-11-03
 
