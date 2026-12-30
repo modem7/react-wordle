@@ -69,6 +69,15 @@
   text-align: center;
 }
 
+.body:focus {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+.body:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .fadeEnter {
   transition: opacity 0.3s ease-out;
 }
@@ -121,5 +130,12 @@
 
   .panelHidden {
     transform: scale(0.95);
+  }
+}
+
+/* opacity only, no slide */
+@media (prefers-reduced-motion: reduce) {
+  .panelHidden {
+    transform: none;
   }
 }

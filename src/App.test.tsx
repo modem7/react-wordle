@@ -192,3 +192,69 @@ test('the title and share text default to Reactle', async () => {
   )
   vi.unstubAllEnvs()
 })
+
+test('tiles say their state', () => {
+  saveTodaysGame([solution])
+  renderApp()
+
+  expect(
+    screen.getAllByRole('img', { name: `${solution[0]}, correct` }).length
+  ).toBeGreaterThan(0)
+  expect(screen.getAllByRole('img', { name: 'empty' }).length).toBeGreaterThan(
+    0
+  )
+})
+
+test('a typed tile is named by its letter', () => {
+  saveTodaysGame([])
+  renderApp()
+
+  fireEvent.keyUp(window, { key: 'q' })
+
+  expect(screen.getByRole('img', { name: 'Q' })).toBeInTheDocument()
+})
+
+test('enter on a focused button does not submit', async () => {
+  saveTodaysGame([])
+  renderApp()
+
+  fireEvent.keyUp(window, { key: 'a' })
+  fireEvent.keyUp(window, { key: 'b' })
+  fireEvent.keyUp(screen.getByRole('button', { name: 'Q' }), { code: 'Enter' })
+
+  // the alert is shown on a timer, so wait for it
+  await expect(
+    screen.findByText('Not enough letters', {}, { timeout: 100 })
+  ).rejects.toThrow()
+})
+
+test('a keyboard click keeps focus', () => {
+  saveTodaysGame([])
+  renderApp()
+
+  const key = screen.getByRole('button', { name: 'Q' })
+  key.focus()
+  fireEvent.click(key, { detail: 0 })
+
+  expect(document.activeElement).toBe(key)
+})
+
+test('only a row revealed now clacks', () => {
+  saveTodaysGame([solution])
+  const { container } = renderApp()
+
+  expect(container.querySelector('[class*="clack"]')).toBeNull()
+  expect(container.querySelector('[data-char]')).toBeNull()
+})
+
+test('a winning guess flaps each tile and clacks the row', () => {
+  saveTodaysGame([])
+  const { container } = renderApp()
+
+  solution.split('').forEach((key) => fireEvent.keyUp(window, { key }))
+  fireEvent.keyUp(window, { code: 'Enter' })
+
+  expect(container.querySelector('[class*="clack"]')).not.toBeNull()
+  expect(container.querySelectorAll('[data-char]').length).toBeGreaterThan(0)
+  expect(letters(container)).toBe(solution)
+})

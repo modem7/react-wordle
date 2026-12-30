@@ -56,7 +56,10 @@ export const BaseModal = ({ title, children, isOpen, handleClose }: Props) => {
               <DialogTitle as="h3" className={styles.title}>
                 {title}
               </DialogTitle>
-              <div className={styles.body}>{children}</div>
+              {/* focusable, so a keyboard can scroll a tall modal */}
+              <div className={styles.body} tabIndex={0}>
+                {children}
+              </div>
             </DialogPanel>
           </TransitionChild>
         </div>

@@ -106,3 +106,11 @@
     font-size: 13px;
   }
 }
+
+/* no press travel */
+@media (prefers-reduced-motion: reduce) {
+  .key:active {
+    border-bottom-width: 3px;
+    transform: none;
+  }
+}

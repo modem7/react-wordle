@@ -49,3 +49,9 @@
 .on .knob {
   transform: translateX(24px);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .knob {
+    transition: none;
+  }
+}

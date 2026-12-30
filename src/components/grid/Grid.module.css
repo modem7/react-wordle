@@ -58,17 +58,114 @@
   color: var(--absent-text);
 }
 
-.filled {
-  animation: pop 0.35s linear;
+/* a typed letter drops into place */
+.filled .letter {
+  animation: drop 0.1s ease-out;
 }
 
-.reveal {
-  animation: reveal 0.35s linear backwards;
+/* half a flap, covering the tile; the letter spans both halves */
+.flap {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 50%;
+  overflow: hidden;
+  background-color: inherit;
+  color: inherit;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
-@keyframes pop {
-  50% {
-    transform: scale(1.1);
+.flap::after {
+  content: attr(data-char);
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200%;
+}
+
+.top {
+  top: 0;
+  border-radius: 3px 3px 0 0;
+  transform-origin: 50% 100%;
+}
+
+.top::after {
+  top: 0;
+}
+
+.bottom {
+  bottom: 0;
+  border-radius: 0 0 3px 3px;
+  transform-origin: 50% 0;
+}
+
+.bottom::after {
+  bottom: 0;
+}
+
+.bottom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--hinge);
+}
+
+/* the face before the guess was checked */
+.old {
+  background-color: var(--tile-empty);
+  color: var(--tile-text);
+}
+
+/* each takes half of REVEAL_TIME_MS */
+.fold {
+  animation: fold 0.175s ease-in both;
+}
+
+.unfold {
+  animation: unfold 0.175s ease-out both;
+}
+
+.clack {
+  animation: clack 0.2s ease-out;
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes fold {
+  from {
+    transform: perspective(200px) rotateX(0deg);
+  }
+  to {
+    transform: perspective(200px) rotateX(-90deg);
+  }
+}
+
+@keyframes unfold {
+  from {
+    transform: perspective(200px) rotateX(90deg);
+  }
+  to {
+    transform: perspective(200px) rotateX(0deg);
+  }
+}
+
+@keyframes clack {
+  40% {
+    transform: translateY(-4px);
+  }
+  70% {
+    transform: translateY(1px);
   }
 }
 
@@ -76,6 +173,27 @@
   from {
     background-color: var(--tile-empty);
     color: var(--tile-text);
+  }
+}
+
+/* colour fade only, with the same stagger */
+@media (prefers-reduced-motion: reduce) {
+  .filled .letter,
+  .clack {
+    animation: none;
+  }
+
+  /* more specific than the global .jiggle on the current row */
+  .board .row {
+    animation: none;
+  }
+
+  .flap {
+    display: none;
+  }
+
+  .reveal {
+    animation: reveal 0.35s linear backwards;
   }
 }
 

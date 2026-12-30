@@ -62,3 +62,9 @@
     height: 42px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
+  }
+}

@@ -40,7 +40,13 @@ export const Keyboard = ({
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
       if (e.code === 'Enter') {
-        onEnter()
+        // Enter on a control activates that control, it does not submit
+        const onControl =
+          e.target instanceof Element &&
+          e.target.closest('button, a, input, textarea')
+        if (!onControl) {
+          onEnter()
+        }
       } else if (e.code === 'Backspace') {
         onDelete()
       } else {
