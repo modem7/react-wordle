@@ -19,31 +19,17 @@ jobs:
     name: checks
     uses: ./.github/workflows/ci.yml
 
-  publish:
+  # A job of its own: the scanner gets no registry credentials or write access.
+  scan:
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: read
-      packages: write # push to GHCR
-      id-token: write # keyless signing
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-
-      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-
-      # "latest" is added for a release version only, not for a pre-release.
-      - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
-        id: meta
-        with:
-          images: |
-            modem7/wordle
-            ghcr.io/modem7/wordle
-          tags: type=semver,pattern={{version}}
 
       - name: Build the image to scan
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -61,6 +47,46 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: '1'
+          # Outside the build context
+          cache-dir: ${{ runner.temp }}/trivy
+
+  publish:
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write # push to GHCR
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+      newest: ${{ steps.newest.outputs.newest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      # An older release, or a pre-release, must not move "latest" back.
+      - name: Is this the newest release?
+        id: newest
+        shell: bash
+        run: |
+          tags=$(git ls-remote --tags --refs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" 'v*' | sed 's|.*refs/tags/||')
+          highest=$(grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$tags" | sort -V | tail -n 1 || true)
+          if [ "$highest" = "$GITHUB_REF_NAME" ]; then newest=true; else newest=false; fi
+          echo "newest=$newest" >>"$GITHUB_OUTPUT"
+
+      - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        id: meta
+        with:
+          images: |
+            modem7/wordle
+            ghcr.io/modem7/wordle
+          flavor: latest=false
+          tags: |
+            type=semver,pattern={{version}}
+            type=raw,value=latest,enable=${{ steps.newest.outputs.newest }}
 
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -86,9 +112,30 @@ jobs:
           sbom: true
           provenance: mode=max
 
+  # A job of its own, so that a failed signature can be rerun for the same image.
+  sign:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write # push the signature to GHCR
+      id-token: write # keyless signing
+    steps:
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Sign
         env:
-          DIGEST: ${{ steps.push.outputs.digest }}
+          DIGEST: ${{ needs.publish.outputs.digest }}
         run: |
           cosign sign --yes "docker.io/modem7/wordle@$DIGEST"
           cosign sign --yes "ghcr.io/modem7/wordle@$DIGEST"
@@ -96,8 +143,8 @@ jobs:
   # A job of its own, so that a failure here can be rerun without publishing again.
   description:
     name: Docker Hub description
-    needs: publish
-    if: ${{ !contains(github.ref_name, '-') }}
+    needs: [publish, sign]
+    if: ${{ needs.publish.outputs.newest == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

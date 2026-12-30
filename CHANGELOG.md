@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 ### Removed
 - The `legacy` game and its image builds
 - The code of conduct
-- Drone pipelines. Images are not published automatically until a release workflow is added
+- Drone pipelines
 
 ## 2022-11-03
 
