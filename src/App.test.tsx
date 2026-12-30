@@ -325,3 +325,32 @@ test('enter inside a modal does not submit', async () => {
     screen.findByText('Not enough letters', {}, { timeout: 100 })
   ).rejects.toThrow()
 })
+
+test('enter from the page with a modal open does not submit', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+  fireEvent.keyUp(window, { key: 'a' })
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  await screen.findByRole('dialog')
+  // focus can drop to the page, for example when a button disables itself
+  fireEvent.keyUp(document.body, { code: 'Enter' })
+
+  await expect(
+    screen.findByText('Not enough letters', {}, { timeout: 100 })
+  ).rejects.toThrow()
+})
+
+test('enter submits again once a modal has closed', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  await user.click(await screen.findByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  fireEvent.keyUp(document.body, { code: 'Enter' })
+
+  expect(await screen.findByText('Not enough letters')).toBeInTheDocument()
+})
