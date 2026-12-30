@@ -1,5 +1,6 @@
 # Publishes the image for a tag named v<version> that the owner pushes.
-# The :legacy tag on Docker Hub is never pushed to.
+# The image is built once and pushed without a tag; that digest is scanned and signed,
+# and only then tagged. The :legacy tag on Docker Hub is never pushed to.
 name: Release
 
 on:
@@ -19,39 +20,8 @@ jobs:
     name: checks
     uses: ./.github/workflows/ci.yml
 
-  # A job of its own: the scanner gets no registry credentials or write access.
-  scan:
+  build:
     needs: ci
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-
-      - name: Build the image to scan
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: docker/Dockerfile
-          load: true
-          tags: wordle:scan
-
-      # Both platforms install the same packages, so one is scanned.
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: wordle:scan
-          scanners: vuln
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: '1'
-          # Outside the build context
-          cache-dir: ${{ runner.temp }}/trivy
-
-  publish:
-    needs: scan
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -59,34 +29,25 @@ jobs:
       packages: write # push to GHCR
     outputs:
       digest: ${{ steps.push.outputs.digest }}
-      newest: ${{ steps.newest.outputs.newest }}
     steps:
+      - name: Check the version
+        run: |
+          echo "$GITHUB_REF_NAME" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      # The image upgrades its packages, which runs commands on each platform.
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
-      # An older release, or a pre-release, must not move "latest" back.
-      - name: Is this the newest release?
-        id: newest
-        shell: bash
-        run: |
-          tags=$(git ls-remote --tags --refs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" 'v*' | sed 's|.*refs/tags/||')
-          highest=$(grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$tags" | sort -V | tail -n 1 || true)
-          if [ "$highest" = "$GITHUB_REF_NAME" ]; then newest=true; else newest=false; fi
-          echo "newest=$newest" >>"$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         id: meta
         with:
-          images: |
-            modem7/wordle
-            ghcr.io/modem7/wordle
-          flavor: latest=false
-          tags: |
-            type=semver,pattern={{version}}
-            type=raw,value=latest,enable=${{ steps.newest.outputs.newest }}
+          images: modem7/wordle
+          tags: type=semver,pattern={{version}}
 
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -99,22 +60,46 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push
+      - name: Build and push, without a tag
         id: push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: docker/Dockerfile
           platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
+          outputs: type=image,"name=modem7/wordle,ghcr.io/modem7/wordle",push-by-digest=true,name-canonical=true,push=true
           labels: ${{ steps.meta.outputs.labels }}
           sbom: true
           provenance: mode=max
 
-  # A job of its own, so that a failed signature can be rerun for the same image.
+  # A job of its own: the scanner gets read access only.
+  scan:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Both platforms install the same packages, so one is scanned.
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          image-ref: ghcr.io/modem7/wordle@${{ needs.build.outputs.digest }}
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          trivyignores: .trivyignore
+          exit-code: '1'
+
   sign:
-    needs: publish
+    needs: [build, scan]
     runs-on: ubuntu-latest
     permissions:
       packages: write # push the signature to GHCR
@@ -135,16 +120,59 @@ jobs:
 
       - name: Sign
         env:
-          DIGEST: ${{ needs.publish.outputs.digest }}
+          DIGEST: ${{ needs.build.outputs.digest }}
         run: |
           cosign sign --yes "docker.io/modem7/wordle@$DIGEST"
           cosign sign --yes "ghcr.io/modem7/wordle@$DIGEST"
 
+  tag:
+    needs: [build, sign]
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write # tag on GHCR
+    outputs:
+      newest: ${{ steps.newest.outputs.newest }}
+    steps:
+      - uses: imjasonh/setup-crane@feee3b6bb0d4c68370f256a4502498c9227e5c6b # v0.7
+        with:
+          version: v0.22.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # An older release, or a pre-release, must not move "latest" back.
+      - name: Is this the newest release?
+        id: newest
+        shell: bash
+        run: |
+          tags=$(git ls-remote --tags --refs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" 'v*' | sed 's|.*refs/tags/||')
+          highest=$(grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$tags" | sort -V | tail -n 1 || true)
+          if [ "$highest" = "$GITHUB_REF_NAME" ]; then newest=true; else newest=false; fi
+          echo "newest=$newest" >>"$GITHUB_OUTPUT"
+
+      - name: Tag
+        env:
+          DIGEST: ${{ needs.build.outputs.digest }}
+          NEWEST: ${{ steps.newest.outputs.newest }}
+        run: |
+          for repo in modem7/wordle ghcr.io/modem7/wordle; do
+            crane tag "$repo@$DIGEST" "${GITHUB_REF_NAME#v}"
+            if [ "$NEWEST" = true ]; then crane tag "$repo@$DIGEST" latest; fi
+          done
+
   # A job of its own, so that a failure here can be rerun without publishing again.
   description:
     name: Docker Hub description
-    needs: [publish, sign]
-    if: ${{ needs.publish.outputs.newest == 'true' }}
+    needs: tag
+    if: ${{ needs.tag.outputs.newest == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

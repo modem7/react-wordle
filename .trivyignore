@@ -1,0 +1,9 @@
+# nginx 1.30.6, the newest in the nginxinc/nginx-unprivileged image on 30 Dec 2026.
+# Fixed upstream in 1.30.7. The flaws are in HTTP/2, HTTP/3, TLS, mail and the
+# resolver, none of which this image's config uses. Remove once the image moves on.
+CVE-2026-113425
+CVE-2026-118899
+CVE-2026-121810
+CVE-2026-123007
+CVE-2026-123633
+CVE-2026-123634

@@ -91,7 +91,7 @@ The development server serves the game under `/react-wordle/`.
 
 ## Release
 
-Push a tag named `v<version>`, such as `v2.0.1`. The release workflow runs the checks, scans the image with Trivy, stops on a high or critical vulnerability that has a fix, then publishes, signs and updates the Docker Hub description. A tag with a suffix, such as `v2.1.0-rc.1`, or a version older than the newest one, leaves `latest` and the description as they are.
+Push a tag named `v<version>`, such as `v2.0.1`. The release workflow runs the checks, builds the image and pushes it without a tag, scans it with Trivy and stops on a high or critical vulnerability that has a fix (except those listed in `.trivyignore`), then signs it, tags it and updates the Docker Hub description. A tag with a suffix, such as `v2.1.0-rc.1`, or a version older than the newest one, leaves `latest` and the description as they are.
 
 It needs two repository secrets: `DOCKER_USERNAME`, and `DOCKER_PASSWORD`, a Docker Hub access token with read, write and delete access (updating the description needs all three).
 
