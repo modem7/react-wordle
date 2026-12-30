@@ -28,7 +28,7 @@
     "date-fns": "^4.4.0",
     "egoroof-blowfish": "^4.0.3",
     "grapheme-splitter": "1.0.4",
-    "query-string": "^7.1.1",
+    "query-string": "^10.0.1",
     "react": "^19.3.0",
     "react-countdown": "^2.3.6",
     "react-datepicker": "^9.1.0",
