@@ -1,4 +1,8 @@
+import buttonStyles from '../button.module.css'
+import styles from './MigrationIntro.module.css'
+
 import { ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline'
+import classnames from 'classnames'
 
 import {
   MIGRATE_BUTTON_TEXT,
@@ -11,16 +15,16 @@ type Props = {
 
 export const MigrationIntro = ({ handleMigrateStatsButton }: Props) => {
   return (
-    <div className="mt-5 columns-2 items-center items-stretch justify-center text-center sm:mt-6 dark:text-white">
-      <div className="mt-3 text-xs">{MIGRATE_DESCRIPTION_TEXT}</div>
+    <div className={styles.intro}>
+      <div className={styles.text}>{MIGRATE_DESCRIPTION_TEXT}</div>
       <button
         type="button"
-        className="mt-2 inline-flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-center text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:text-sm"
+        className={classnames(buttonStyles.button, buttonStyles.block)}
         onClick={handleMigrateStatsButton}
       >
         <ArrowRightOnRectangleIcon
           strokeWidth={2}
-          className="mr-2 h-6 w-6 cursor-pointer dark:stroke-white"
+          className={buttonStyles.icon}
         />
         {MIGRATE_BUTTON_TEXT}
       </button>

@@ -1,0 +1,57 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.text {
+  margin-top: 8px;
+  margin-right: 16px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.name {
+  line-height: 1;
+}
+
+.description {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 56px;
+  height: 32px;
+  padding: 4px;
+  border-radius: 16px;
+  background-color: var(--rule);
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.knob {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--panel);
+  transition: transform 0.3s ease-in-out;
+}
+
+.on {
+  background-color: var(--text);
+}
+
+.on .knob {
+  transform: translateX(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob {
+    transition: none;
+  }
+}

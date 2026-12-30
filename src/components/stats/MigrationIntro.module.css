@@ -1,0 +1,10 @@
+.intro {
+  margin-top: 20px;
+  columns: 2;
+  text-align: center;
+}
+
+.text {
+  margin-top: 12px;
+  font-size: 12px;
+}

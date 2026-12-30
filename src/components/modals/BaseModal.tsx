@@ -1,3 +1,5 @@
+import styles from './BaseModal.module.css'
+
 import {
   Dialog,
   DialogPanel,
@@ -13,63 +15,57 @@ type Props = {
   children: React.ReactNode
   isOpen: boolean
   handleClose: () => void
+  afterLeave?: () => void
 }
 
-export const BaseModal = ({ title, children, isOpen, handleClose }: Props) => {
+export const BaseModal = ({
+  title,
+  children,
+  isOpen,
+  handleClose,
+  afterLeave,
+}: Props) => {
   return (
-    <Transition show={isOpen} as={Fragment}>
-      <Dialog
-        as="div"
-        className="fixed inset-0 z-10 overflow-y-auto"
-        onClose={handleClose}
-      >
-        <div className="flex min-h-full items-center justify-center px-4 py-10 text-center sm:p-0">
+    <Transition show={isOpen} as={Fragment} afterLeave={afterLeave}>
+      <Dialog as="div" className={styles.root} onClose={handleClose}>
+        <div className={styles.wrap}>
           <TransitionChild
             as={Fragment}
-            enter="ease-out duration-300"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="ease-in duration-200"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
+            enter={styles.fadeEnter}
+            enterFrom={styles.hidden}
+            enterTo={styles.shown}
+            leave={styles.fadeLeave}
+            leaveFrom={styles.shown}
+            leaveTo={styles.hidden}
           >
-            <div
-              className="fixed inset-0 min-h-screen bg-gray-500 bg-opacity-75 transition-opacity"
-              aria-hidden="true"
-            />
+            <div className={styles.backdrop} aria-hidden="true" />
           </TransitionChild>
           <TransitionChild
             as={Fragment}
-            enter="ease-out duration-300"
-            enterFrom="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            enterTo="opacity-100 translate-y-0 sm:scale-100"
-            leave="ease-in duration-200"
-            leaveFrom="opacity-100 translate-y-0 sm:scale-100"
-            leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            enter={styles.panelEnter}
+            enterFrom={styles.panelHidden}
+            enterTo={styles.panelShown}
+            leave={styles.panelLeave}
+            leaveFrom={styles.panelShown}
+            leaveTo={styles.panelHidden}
           >
-            <DialogPanel className="inline-block transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left align-bottom shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-sm sm:p-6 sm:align-middle dark:bg-gray-800">
+            <DialogPanel className={styles.panel}>
               <button
                 onClick={() => handleClose()}
                 tabIndex={0}
                 data-autofocus
-                aria-pressed="false"
-                className="absolute right-4 top-4"
+                type="button"
+                aria-label="Close"
+                className={styles.close}
               >
-                <XCircleIcon
-                  strokeWidth={2}
-                  className="h-6 w-6 cursor-pointer dark:stroke-white"
-                />
+                <XCircleIcon strokeWidth={2} className={styles.icon} />
               </button>
-              <div>
-                <div className="text-center">
-                  <DialogTitle
-                    as="h3"
-                    className="text-lg font-medium leading-6 text-gray-900 dark:text-gray-100"
-                  >
-                    {title}
-                  </DialogTitle>
-                  <div className="mt-2">{children}</div>
-                </div>
+              <DialogTitle as="h3" className={styles.title}>
+                {title}
+              </DialogTitle>
+              {/* focusable, so a keyboard can scroll a tall modal */}
+              <div className={styles.body} tabIndex={0}>
+                {children}
               </div>
             </DialogPanel>
           </TransitionChild>

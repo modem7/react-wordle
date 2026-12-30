@@ -1,3 +1,5 @@
+import styles from './SettingsModal.module.css'
+
 import {
   HARD_MODE_DESCRIPTION,
   HIGH_CONTRAST_MODE_DESCRIPTION,
@@ -28,7 +30,7 @@ export const SettingsModal = ({
 }: Props) => {
   return (
     <BaseModal title="Settings" isOpen={isOpen} handleClose={handleClose}>
-      <div className="mt-2 flex flex-col divide-y">
+      <div className={styles.list}>
         <SettingsToggle
           settingName="Hard Mode"
           flag={isHardMode}

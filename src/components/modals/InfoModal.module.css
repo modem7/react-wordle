@@ -1,0 +1,31 @@
+.text {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.example {
+  display: inline-flex;
+  margin: 16px 0 4px;
+  padding: 4px;
+  border-radius: 3px;
+  background-color: var(--housing);
+}
+
+/* smaller than on the board, to fit a narrow panel */
+.example > div {
+  width: 40px;
+  height: 46px;
+  font-size: 26px;
+}
+
+.about {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+}

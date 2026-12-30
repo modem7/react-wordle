@@ -1,3 +1,5 @@
+import styles from './Histogram.module.css'
+
 import { GameStats } from '../../lib/localStorage'
 import { Progress } from './Progress'
 
@@ -27,7 +29,7 @@ export const Histogram = ({
   const maxValue = Math.max(...winDistribution, 1)
 
   return (
-    <div className="justify-left m-2 columns-1 text-sm dark:text-white">
+    <div className={styles.chart}>
       {winDistribution.map((value, i) => (
         <Progress
           key={i}

@@ -1,0 +1,34 @@
+.chart {
+  margin: 8px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  margin: 2px 0;
+}
+
+.index {
+  width: 1ch;
+}
+
+.track {
+  flex: 1;
+  margin: 0 8px;
+}
+
+.bar {
+  height: 8px;
+  background-color: var(--muted);
+}
+
+.count {
+  min-width: 3ch;
+  text-align: right;
+}
+
+.today {
+  background-color: var(--correct);
+}

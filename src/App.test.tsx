@@ -1,4 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import App from './App'
 import { GAME_TITLE } from './constants/strings'
@@ -64,6 +71,75 @@ test('a saved light theme wins over a dark system preference', () => {
   expect(document.documentElement).not.toHaveClass('dark')
 })
 
+test('a new visitor gets the dark theme', () => {
+  renderApp()
+
+  expect(document.documentElement).toHaveClass('dark')
+})
+
+test('the header icons are named buttons', () => {
+  renderApp()
+
+  for (const name of ['How to play', 'Statistics', 'Settings']) {
+    expect(screen.getByRole('button', { name })).toBeInTheDocument()
+  }
+})
+
+test('closing a modal opened by mouse leaves no header button focused', async () => {
+  const user = userEvent.setup()
+  renderApp()
+
+  const opener = screen.getByRole('button', { name: 'Statistics' })
+  await user.click(opener)
+  await screen.findByRole('dialog')
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  // focus is restored after the dialog has gone
+  await new Promise((resolve) => setTimeout(resolve, 50))
+
+  expect(document.activeElement).toBe(document.body)
+})
+
+test('closing a modal opened by keyboard returns focus to its button', async () => {
+  const user = userEvent.setup()
+  renderApp()
+
+  const opener = screen.getByRole('button', { name: 'Statistics' })
+  opener.focus()
+  fireEvent.click(opener, { detail: 0 })
+  await screen.findByRole('dialog')
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+  await waitFor(() => expect(document.activeElement).toBe(opener))
+})
+
+test('the settings toggles are switches', async () => {
+  const user = userEvent.setup()
+  // a saved game keeps the welcome modal away
+  saveTodaysGame([])
+  renderApp()
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  const darkMode = await screen.findByRole('switch', { name: /Dark Mode/ })
+  expect(darkMode).toHaveAttribute('aria-checked', 'true')
+  await user.click(darkMode)
+
+  expect(darkMode).toHaveAttribute('aria-checked', 'false')
+  expect(localStorage.getItem('theme')).toBe('light')
+})
+
+test('the modal close button is named', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await user.click(screen.getByRole('button', { name: 'Statistics' }))
+  await user.click(await screen.findByRole('button', { name: 'Close' }))
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
 test('a saved game for today is restored', () => {
   saveTodaysGame([solution])
   const { container } = renderApp()
@@ -112,14 +188,169 @@ test('the title and share text default to Reactle', async () => {
     false,
     false,
     false,
-    false,
     () => {},
     () => {}
   )
 
   expect(GAME_TITLE).toBe('Reactle')
   expect(writeText).toHaveBeenCalledWith(
-    `Reactle ${solutionIndex} 1/6\n\n🟩🟩🟩🟩🟩`
+    `Reactle ${solutionIndex} 1/6\n\n🟥🟥🟥🟥🟥`
   )
   vi.unstubAllEnvs()
+})
+
+test('tiles say their state', () => {
+  saveTodaysGame([solution])
+  renderApp()
+
+  expect(
+    screen.getAllByRole('img', { name: `${solution[0]}, correct` }).length
+  ).toBeGreaterThan(0)
+  expect(screen.getAllByRole('img', { name: 'empty' }).length).toBeGreaterThan(
+    0
+  )
+})
+
+test('a typed tile is named by its letter', () => {
+  saveTodaysGame([])
+  renderApp()
+
+  fireEvent.keyUp(window, { key: 'q' })
+
+  expect(screen.getByRole('img', { name: 'Q' })).toBeInTheDocument()
+})
+
+test('enter on a focused button does not submit', async () => {
+  saveTodaysGame([])
+  renderApp()
+
+  fireEvent.keyUp(window, { key: 'a' })
+  fireEvent.keyUp(window, { key: 'b' })
+  fireEvent.keyUp(screen.getByRole('button', { name: 'Q' }), { code: 'Enter' })
+
+  // the alert is shown on a timer, so wait for it
+  await expect(
+    screen.findByText('Not enough letters', {}, { timeout: 100 })
+  ).rejects.toThrow()
+})
+
+test('a keyboard click keeps focus', () => {
+  saveTodaysGame([])
+  renderApp()
+
+  const key = screen.getByRole('button', { name: 'Q' })
+  key.focus()
+  fireEvent.click(key, { detail: 0 })
+
+  expect(document.activeElement).toBe(key)
+})
+
+test('only a row revealed now clacks', () => {
+  saveTodaysGame([solution])
+  const { container } = renderApp()
+
+  expect(container.querySelector('[class*="clack"]')).toBeNull()
+  expect(container.querySelector('[data-char]')).toBeNull()
+})
+
+test('a winning guess flaps each tile and clacks the row', () => {
+  saveTodaysGame([])
+  const { container } = renderApp()
+
+  solution.split('').forEach((key) => fireEvent.keyUp(window, { key }))
+  fireEvent.keyUp(window, { code: 'Enter' })
+
+  expect(container.querySelector('[class*="clack"]')).not.toBeNull()
+  expect(container.querySelectorAll('[data-char]').length).toBeGreaterThan(0)
+  expect(letters(container)).toBe(solution)
+})
+
+const openTransferModal = async (
+  user: ReturnType<typeof userEvent.setup>,
+  press: (element: HTMLElement) => Promise<void>
+) => {
+  await press(screen.getByRole('button', { name: 'Statistics' }))
+  await press(await screen.findByRole('button', { name: 'Transfer' }))
+  await screen.findByText('Transfer your statistics')
+  // both dialogs have finished their transitions
+  await new Promise((resolve) => setTimeout(resolve, 500))
+}
+
+test('the transfer modal takes keyboard focus and gives it back', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await openTransferModal(user, async (element) => {
+    element.focus()
+    await user.keyboard('{Enter}')
+  })
+
+  expect(screen.getByRole('dialog')).toContainElement(
+    document.activeElement as HTMLElement
+  )
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() =>
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Statistics' })
+    )
+  )
+})
+
+test('closing the transfer modal by mouse leaves focus on the page', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await openTransferModal(user, (element) => user.click(element))
+  await user.click(screen.getByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await new Promise((resolve) => setTimeout(resolve, 50))
+
+  expect(document.activeElement).toBe(document.body)
+})
+
+test('enter inside a modal does not submit', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+  fireEvent.keyUp(window, { key: 'a' })
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  const dialog = await screen.findByRole('dialog')
+  fireEvent.keyUp(within(dialog).getByRole('heading'), { code: 'Enter' })
+
+  await expect(
+    screen.findByText('Not enough letters', {}, { timeout: 100 })
+  ).rejects.toThrow()
+})
+
+test('enter from the page with a modal open does not submit', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+  fireEvent.keyUp(window, { key: 'a' })
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  await screen.findByRole('dialog')
+  // focus can drop to the page, for example when a button disables itself
+  fireEvent.keyUp(document.body, { code: 'Enter' })
+
+  await expect(
+    screen.findByText('Not enough letters', {}, { timeout: 100 })
+  ).rejects.toThrow()
+})
+
+test('enter submits again once a modal has closed', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  await user.click(await screen.findByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  fireEvent.keyUp(document.body, { code: 'Enter' })
+
+  expect(await screen.findByText('Not enough letters')).toBeInTheDocument()
 })

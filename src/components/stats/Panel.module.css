@@ -1,0 +1,27 @@
+.panel {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+}
+
+.code {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background-color: var(--page);
+  color: var(--text);
+  resize: vertical;
+}
+
+.code[aria-invalid='true'] {
+  border: 3px dashed var(--text);
+}

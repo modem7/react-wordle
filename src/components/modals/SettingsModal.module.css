@@ -1,0 +1,9 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.list > * + * {
+  border-top: 1px solid var(--rule);
+}

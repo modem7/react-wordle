@@ -135,7 +135,7 @@ describe('addStatsForCompletedGame', () => {
 describe('shareStatus', () => {
   const share = (
     guesses: string[],
-    { lost = false, hard = false, dark = false, highContrast = false } = {}
+    { lost = false, hard = false, highContrast = false } = {}
   ) => {
     const written: string[] = []
     Object.defineProperty(navigator, 'clipboard', {
@@ -152,7 +152,6 @@ describe('shareStatus', () => {
       guesses,
       lost,
       hard,
-      dark,
       highContrast,
       () => {},
       () => {}
@@ -163,35 +162,27 @@ describe('shareStatus', () => {
   const win = ['TOILS', 'NACRE', 'CRANE']
   // the title and puzzle number depend on the build settings and today's date
   const header = `${GAME_TITLE} ${solutionIndex}`
-  const lightGrid = '⬜⬜⬜⬜⬜\n🟨🟨🟨🟨🟩\n🟩🟩🟩🟩🟩'
+  const grid = '⬛⬛⬛⬛⬛\n⬜⬜⬜⬜🟥\n🟥🟥🟥🟥🟥'
 
   test('normal', () => {
-    expect(share(win)).toEqual([`${header} 3/6\n\n${lightGrid}`])
+    expect(share(win)).toEqual([`${header} 3/6\n\n${grid}`])
   })
 
   test('hard mode', () => {
-    expect(share(win, { hard: true })).toEqual([
-      `${header} 3/6*\n\n${lightGrid}`,
-    ])
+    expect(share(win, { hard: true })).toEqual([`${header} 3/6*\n\n${grid}`])
   })
 
   test('lost', () => {
     const guesses = ['TOILS', 'TOILS', 'TOILS', 'TOILS', 'TOILS', 'NACRE']
 
     expect(share(guesses, { lost: true })).toEqual([
-      `${header} X/6\n\n⬜⬜⬜⬜⬜\n⬜⬜⬜⬜⬜\n⬜⬜⬜⬜⬜\n⬜⬜⬜⬜⬜\n⬜⬜⬜⬜⬜\n🟨🟨🟨🟨🟩`,
+      `${header} X/6\n\n⬛⬛⬛⬛⬛\n⬛⬛⬛⬛⬛\n⬛⬛⬛⬛⬛\n⬛⬛⬛⬛⬛\n⬛⬛⬛⬛⬛\n⬜⬜⬜⬜🟥`,
     ])
   })
 
-  test('high contrast dark', () => {
-    expect(share(win, { dark: true, highContrast: true })).toEqual([
-      `${header} 3/6\n\n⬛⬛⬛⬛⬛\n🟦🟦🟦🟦🟧\n🟧🟧🟧🟧🟧`,
-    ])
-  })
-
-  test('high contrast light', () => {
+  test('high contrast', () => {
     expect(share(win, { highContrast: true })).toEqual([
-      `${header} 3/6\n\n⬜⬜⬜⬜⬜\n🟦🟦🟦🟦🟧\n🟧🟧🟧🟧🟧`,
+      `${header} 3/6\n\n⬛⬛⬛⬛⬛\n🟦🟦🟦🟦🟧\n🟧🟧🟧🟧🟧`,
     ])
   })
 })

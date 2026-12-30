@@ -1,0 +1,116 @@
+.picker {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 20px 0;
+  text-align: left;
+}
+
+/* react-datepicker's own stylesheet is not loaded */
+.picker :global(.react-datepicker__sr-only),
+.picker :global(.react-datepicker__aria-live) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.picker :global(.react-datepicker) {
+  height: 18rem;
+}
+
+.picker :global(.react-datepicker__month-container),
+.picker :global(.react-datepicker__month) {
+  display: flex;
+  flex-direction: column;
+}
+
+.picker :global(.react-datepicker__week),
+.picker :global(.react-datepicker__day-names) {
+  display: flex;
+  justify-content: space-around;
+}
+
+.picker :global(.react-datepicker__day-names) {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.picker :global(.react-datepicker__day-name),
+.picker :global(.react-datepicker__day) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+}
+
+.picker :global(.react-datepicker__day) {
+  margin-bottom: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.picker :global(.react-datepicker__day--outside-month) {
+  color: var(--muted);
+}
+
+.picker :global(.react-datepicker__day--disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.picker :global(.react-datepicker__day--selected) {
+  background-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.month {
+  margin-right: 16px;
+  font-size: 18px;
+}
+
+.nav {
+  display: flex;
+}
+
+.arrow {
+  display: inline-flex;
+  margin-left: 8px;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.arrowIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.actions > * + * {
+  margin-left: 8px;
+}

@@ -1,0 +1,222 @@
+.board {
+  align-self: center;
+  padding: 4px;
+  border-radius: 3px;
+  background-color: var(--housing);
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 60px;
+  margin: 2px;
+  border-radius: 3px;
+  background-color: var(--tile-empty);
+  color: var(--tile-text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* the flap's hinge, drawn behind the letter */
+.tile::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--hinge);
+}
+
+.letter {
+  position: relative;
+}
+
+.correct {
+  background-color: var(--correct);
+  color: var(--correct-text);
+}
+
+.present {
+  background-color: var(--present);
+  color: var(--present-text);
+}
+
+.absent {
+  background-color: var(--absent);
+  color: var(--absent-text);
+}
+
+/* a typed letter drops into place */
+.filled .letter {
+  animation: drop 0.1s ease-out;
+}
+
+/* half a flap, covering the tile; the letter spans both halves */
+.flap {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 50%;
+  overflow: hidden;
+  background-color: inherit;
+  color: inherit;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flap::after {
+  content: attr(data-char);
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200%;
+}
+
+.top {
+  top: 0;
+  border-radius: 3px 3px 0 0;
+  transform-origin: 50% 100%;
+}
+
+.top::after {
+  top: 0;
+}
+
+.bottom {
+  bottom: 0;
+  border-radius: 0 0 3px 3px;
+  transform-origin: 50% 0;
+}
+
+.bottom::after {
+  bottom: 0;
+}
+
+.bottom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--hinge);
+}
+
+/* the face before the guess was checked */
+.old {
+  background-color: var(--tile-empty);
+  color: var(--tile-text);
+}
+
+/* each takes half of REVEAL_TIME_MS */
+.fold {
+  animation: fold 0.175s ease-in both;
+}
+
+.unfold {
+  animation: unfold 0.175s ease-out both;
+}
+
+.clack {
+  animation: clack 0.2s ease-out;
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes fold {
+  from {
+    transform: perspective(200px) rotateX(0deg);
+  }
+  to {
+    transform: perspective(200px) rotateX(-90deg);
+  }
+}
+
+@keyframes unfold {
+  from {
+    transform: perspective(200px) rotateX(90deg);
+  }
+  to {
+    transform: perspective(200px) rotateX(0deg);
+  }
+}
+
+@keyframes clack {
+  40% {
+    transform: translateY(-4px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes reveal {
+  from {
+    background-color: var(--tile-empty);
+    color: var(--tile-text);
+  }
+}
+
+/* colour fade only, with the same stagger */
+@media (prefers-reduced-motion: reduce) {
+  .filled .letter,
+  .clack {
+    animation: none;
+  }
+
+  /* more specific than the global .jiggle on the current row */
+  .board .row {
+    animation: none;
+  }
+
+  .flap {
+    display: none;
+  }
+
+  .reveal {
+    animation: reveal 0.35s linear backwards;
+  }
+}
+
+@media (max-height: 650px) {
+  .tile {
+    width: 44px;
+    height: 50px;
+    font-size: 30px;
+  }
+}
+
+@media (max-height: 560px) {
+  .tile {
+    width: 40px;
+    height: 46px;
+    font-size: 26px;
+  }
+}
+
+@media (max-height: 490px) {
+  .tile {
+    width: 36px;
+    height: 40px;
+    font-size: 24px;
+  }
+}

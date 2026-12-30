@@ -1,0 +1,77 @@
+/* full height; browsers without dvh use the first value */
+.app {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.column {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.gameDate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.clock {
+  width: 24px;
+  height: 24px;
+}
+
+.main {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 4px 32px;
+}
+
+.board {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .main {
+    max-width: 80rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+}
+
+/* full-size tiles and keys only just fit between 651px and 700px */
+@media (max-height: 700px) {
+  .main {
+    padding-bottom: 8px;
+  }
+
+  .board {
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-height: 650px) {
+  .main {
+    padding-top: 8px;
+  }
+}

@@ -1,3 +1,6 @@
+import styles from './Keyboard.module.css'
+
+import classnames from 'classnames'
 import { useEffect } from 'react'
 
 import { DELETE_TEXT, ENTER_TEXT } from '../../constants/strings'
@@ -37,7 +40,14 @@ export const Keyboard = ({
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
       if (e.code === 'Enter') {
-        onEnter()
+        // Enter on a control activates that control, it does not submit
+        const onControl =
+          e.target instanceof Element &&
+          e.target.closest('button, a, input, textarea')
+        // nor with a modal open, even if focus has dropped to the page
+        if (!onControl && !document.querySelector('[role="dialog"]')) {
+          onEnter()
+        }
       } else if (e.code === 'Backspace') {
         onDelete()
       } else {
@@ -55,8 +65,8 @@ export const Keyboard = ({
   }, [onEnter, onDelete, onChar])
 
   return (
-    <div>
-      <div className="mb-1 flex justify-center">
+    <div className={styles.keyboard}>
+      <div className={styles.row}>
         {['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'].map((key) => (
           <Key
             value={key}
@@ -67,7 +77,7 @@ export const Keyboard = ({
           />
         ))}
       </div>
-      <div className="mb-1 flex justify-center">
+      <div className={classnames(styles.row, styles.inset)}>
         {['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'].map((key) => (
           <Key
             value={key}
@@ -78,8 +88,8 @@ export const Keyboard = ({
           />
         ))}
       </div>
-      <div className="flex justify-center">
-        <Key width={65.4} value="ENTER" onClick={onClick}>
+      <div className={styles.row}>
+        <Key wide value="ENTER" onClick={onClick}>
           {ENTER_TEXT}
         </Key>
         {['Z', 'X', 'C', 'V', 'B', 'N', 'M'].map((key) => (
@@ -91,7 +101,7 @@ export const Keyboard = ({
             isRevealing={isRevealing}
           />
         ))}
-        <Key width={65.4} value="DELETE" onClick={onClick}>
+        <Key wide value="DELETE" onClick={onClick}>
           {DELETE_TEXT}
         </Key>
       </div>
