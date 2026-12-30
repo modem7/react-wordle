@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - New "departure board" look, with flap tiles; Tailwind replaced by CSS Modules
 - New visitors get the dark theme; a saved choice still wins
 - Shared results use 🟥 ⬜ ⬛ (high contrast 🟧 🟦 ⬛), whatever the theme
+- Tiles shrink a little at slightly taller screen heights
 - New icons
 
 ### Added
