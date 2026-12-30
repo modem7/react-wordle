@@ -59,7 +59,7 @@
   }
 }
 
-/* full-size tiles and keys only just fit between 651px and 700px */
+/* full-size tiles, keys and the key to the colours only just fit up to 700px */
 @media (max-height: 700px) {
   .main {
     padding-bottom: 8px;

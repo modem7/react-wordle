@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ### Added
 - Reduced motion support, screen reader tile states and keyboard-only play
+- A key under the board saying what each tile colour means
 
 ### Removed
 - The `legacy` game and its image builds
