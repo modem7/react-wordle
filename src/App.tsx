@@ -3,7 +3,7 @@ import styles from './App.module.css'
 import { ClockIcon } from '@heroicons/react/24/outline'
 import { format } from 'date-fns'
 import { default as GraphemeSplitter } from 'grapheme-splitter'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { Grid } from './components/grid/Grid'
@@ -66,6 +66,7 @@ function App() {
   const [isDatePickerModalOpen, setIsDatePickerModalOpen] = useState(false)
   const [isMigrateStatsModalOpen, setIsMigrateStatsModalOpen] = useState(false)
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false)
+  const isTransferPending = useRef(false)
   const [currentRowClass, setCurrentRowClass] = useState('')
   const [isGameLost, setIsGameLost] = useState(false)
   // dark unless the player chose light
@@ -322,8 +323,15 @@ function App() {
               })
             }
             handleMigrateStatsButton={() => {
+              isTransferPending.current = true
               setIsStatsModalOpen(false)
-              setIsMigrateStatsModalOpen(true)
+            }}
+            // opening while Statistics is still leaving loses keyboard focus
+            afterLeave={() => {
+              if (isTransferPending.current) {
+                isTransferPending.current = false
+                setIsMigrateStatsModalOpen(true)
+              }
             }}
             isHardMode={isHardMode}
             isHighContrastMode={isHighContrastMode}

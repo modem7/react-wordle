@@ -43,7 +43,7 @@ export const MigrateStatsModal = ({ isOpen, handleClose }: Props) => {
             radioGroup="migrate-radio-buttons"
             type="radio"
             value=""
-            name="emigrate-radio-button"
+            name="migrate-radio-buttons"
             className={styles.radio}
           />
           <label htmlFor="emigrate-radio-button">old device</label>
@@ -56,7 +56,7 @@ export const MigrateStatsModal = ({ isOpen, handleClose }: Props) => {
             radioGroup="migrate-radio-buttons"
             type="radio"
             value=""
-            name="immigrate-radio-button"
+            name="migrate-radio-buttons"
             className={styles.radio}
           />
           <label htmlFor="immigrate-radio-button">new device</label>

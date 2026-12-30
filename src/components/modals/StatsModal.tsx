@@ -29,6 +29,7 @@ import { BaseModal } from './BaseModal'
 type Props = {
   isOpen: boolean
   handleClose: () => void
+  afterLeave: () => void
   solution: string
   guesses: string[]
   gameStats: GameStats
@@ -46,6 +47,7 @@ type Props = {
 export const StatsModal = ({
   isOpen,
   handleClose,
+  afterLeave,
   solution,
   guesses,
   gameStats,
@@ -65,6 +67,7 @@ export const StatsModal = ({
         title={STATISTICS_TITLE}
         isOpen={isOpen}
         handleClose={handleClose}
+        afterLeave={afterLeave}
       >
         <StatBar gameStats={gameStats} />
         {ENABLE_MIGRATE_STATS && (
@@ -78,6 +81,7 @@ export const StatsModal = ({
       title={STATISTICS_TITLE}
       isOpen={isOpen}
       handleClose={handleClose}
+      afterLeave={afterLeave}
     >
       <StatBar gameStats={gameStats} />
       <h4 className={styles.subtitle}>{GUESS_DISTRIBUTION_TEXT}</h4>

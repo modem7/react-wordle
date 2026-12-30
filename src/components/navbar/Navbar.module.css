@@ -67,4 +67,8 @@
   .icon {
     transition: none;
   }
+
+  .button:hover .icon {
+    transform: none;
+  }
 }

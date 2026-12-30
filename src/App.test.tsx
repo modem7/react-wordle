@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import App from './App'
@@ -257,4 +263,65 @@ test('a winning guess flaps each tile and clacks the row', () => {
   expect(container.querySelector('[class*="clack"]')).not.toBeNull()
   expect(container.querySelectorAll('[data-char]').length).toBeGreaterThan(0)
   expect(letters(container)).toBe(solution)
+})
+
+const openTransferModal = async (
+  user: ReturnType<typeof userEvent.setup>,
+  press: (element: HTMLElement) => Promise<void>
+) => {
+  await press(screen.getByRole('button', { name: 'Statistics' }))
+  await press(await screen.findByRole('button', { name: 'Transfer' }))
+  await screen.findByText('Transfer your statistics')
+  // both dialogs have finished their transitions
+  await new Promise((resolve) => setTimeout(resolve, 500))
+}
+
+test('the transfer modal takes keyboard focus and gives it back', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await openTransferModal(user, async (element) => {
+    element.focus()
+    await user.keyboard('{Enter}')
+  })
+
+  expect(screen.getByRole('dialog')).toContainElement(
+    document.activeElement as HTMLElement
+  )
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() =>
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Statistics' })
+    )
+  )
+})
+
+test('closing the transfer modal by mouse leaves focus on the page', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await openTransferModal(user, (element) => user.click(element))
+  await user.click(screen.getByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await new Promise((resolve) => setTimeout(resolve, 50))
+
+  expect(document.activeElement).toBe(document.body)
+})
+
+test('enter inside a modal does not submit', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+  fireEvent.keyUp(window, { key: 'a' })
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  const dialog = await screen.findByRole('dialog')
+  fireEvent.keyUp(within(dialog).getByRole('heading'), { code: 'Enter' })
+
+  await expect(
+    screen.findByText('Not enough letters', {}, { timeout: 100 })
+  ).rejects.toThrow()
 })

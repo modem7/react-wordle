@@ -15,11 +15,18 @@ type Props = {
   children: React.ReactNode
   isOpen: boolean
   handleClose: () => void
+  afterLeave?: () => void
 }
 
-export const BaseModal = ({ title, children, isOpen, handleClose }: Props) => {
+export const BaseModal = ({
+  title,
+  children,
+  isOpen,
+  handleClose,
+  afterLeave,
+}: Props) => {
   return (
-    <Transition show={isOpen} as={Fragment}>
+    <Transition show={isOpen} as={Fragment} afterLeave={afterLeave}>
       <Dialog as="div" className={styles.root} onClose={handleClose}>
         <div className={styles.wrap}>
           <TransitionChild
