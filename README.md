@@ -42,7 +42,7 @@ The `modem7/wordle:legacy` tag is no longer updated.
 
 ## Build settings
 
-These are read when the app is built, not when the container starts. Set them in the `.env` file in the repo root before building, or as environment variables for `npm run build`.
+These are read when the app is built, not when the container starts. Set them in the `.env` file in the repo root before building, or as environment variables for `npm run build`. `.env` is committed to this public repo, so never put a secret in it.
 
 | Variable | Purpose | When unset |
 |---|---|---|

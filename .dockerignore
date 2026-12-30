@@ -1,6 +1,5 @@
 .dockerignore
 .git*
-.prettierrc
 .vscode/
 CODE_OF_CONDUCT.md
 README.md

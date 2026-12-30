@@ -26,6 +26,8 @@ npm run build
 
 `npm run fix` corrects formatting.
 
+CI also lints `docker/Dockerfile` with [hadolint](https://github.com/hadolint/hadolint) and builds the image.
+
 ## Code Style
 
 - Follow the `.editorconfig` settings (LF line endings, UTF-8, trailing newline).

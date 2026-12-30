@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
  
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## Unreleased
+
+### Changed
+- Moved from Create React App to Vite, React 19 and Vitest
+- New container image on nginx-unprivileged: it now runs as uid 101 (was 1001)
+- CI and GitHub Pages deploy run on GitHub Actions
+
+### Removed
+- The `legacy` game and its image builds
+- Drone pipelines. Images are not published automatically until a release workflow is added
+
 ## 2022-11-03
 
 ### Fixed
