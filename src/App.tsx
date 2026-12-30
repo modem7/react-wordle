@@ -326,7 +326,6 @@ function App() {
               setIsMigrateStatsModalOpen(true)
             }}
             isHardMode={isHardMode}
-            isDarkMode={isDarkMode}
             isHighContrastMode={isHighContrastMode}
             numberOfGuessesMade={guesses.length}
           />

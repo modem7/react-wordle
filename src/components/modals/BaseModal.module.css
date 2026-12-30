@@ -8,12 +8,13 @@
   overflow-y: auto;
 }
 
+/* a bottom sheet on phones */
 .wrap {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  min-height: 100%;
-  padding: 40px 16px;
+  height: 100%;
+  padding-top: 40px;
 }
 
 .backdrop {
@@ -27,12 +28,13 @@
 
 .panel {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 24rem;
+  max-height: 100%;
   padding: 20px 16px 16px;
-  overflow: hidden;
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  border-radius: 3px 3px 0 0;
   background-color: var(--panel);
   color: var(--text);
 }
@@ -49,6 +51,8 @@
 }
 
 .title {
+  flex-shrink: 0;
+  padding: 0 32px;
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 22px;
   font-weight: 400;
@@ -56,8 +60,12 @@
   text-align: center;
 }
 
+/* a tall modal scrolls here, under the title and close button */
 .body {
+  min-height: 0;
   margin-top: 8px;
+  padding: 0 4px 4px;
+  overflow-y: auto;
   text-align: center;
 }
 
@@ -101,11 +109,14 @@
 
 @media (min-width: 640px) {
   .wrap {
+    align-items: center;
     padding: 32px 0;
   }
 
   .panel {
+    max-width: 24rem;
     padding: 24px;
+    border-radius: 0 0 3px 3px;
   }
 
   .panelHidden {

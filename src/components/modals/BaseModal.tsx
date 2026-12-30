@@ -47,19 +47,16 @@ export const BaseModal = ({ title, children, isOpen, handleClose }: Props) => {
                 onClick={() => handleClose()}
                 tabIndex={0}
                 data-autofocus
-                aria-pressed="false"
+                type="button"
+                aria-label="Close"
                 className={styles.close}
               >
                 <XCircleIcon strokeWidth={2} className={styles.icon} />
               </button>
-              <div>
-                <div>
-                  <DialogTitle as="h3" className={styles.title}>
-                    {title}
-                  </DialogTitle>
-                  <div className={styles.body}>{children}</div>
-                </div>
-              </div>
+              <DialogTitle as="h3" className={styles.title}>
+                {title}
+              </DialogTitle>
+              <div className={styles.body}>{children}</div>
             </DialogPanel>
           </TransitionChild>
         </div>

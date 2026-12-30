@@ -19,7 +19,18 @@
 }
 
 .radio {
+  flex-shrink: 0;
   width: 16px;
   height: 16px;
   margin-right: 8px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  background-color: var(--panel);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.radio:checked {
+  border: 5px solid var(--text);
 }

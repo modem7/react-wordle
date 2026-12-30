@@ -76,7 +76,6 @@ export const DatePickerModal = ({
             date && setSelectedDate(startOfDay(date))
           }
           inline
-          popperClassName="react-datepicker-left"
           renderCustomHeader={({
             date,
             decreaseMonth,

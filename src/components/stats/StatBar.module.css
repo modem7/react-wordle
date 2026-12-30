@@ -1,21 +1,25 @@
 .bar {
-  display: flex;
-  justify-content: center;
-  margin: 8px 0;
+  margin: 8px 0 16px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .item {
-  width: 25%;
-  margin: 4px;
-}
-
-.value {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2px 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
 }
 
 .label {
-  font-size: 12px;
+  font-size: 14px;
+}
+
+.value {
+  margin-left: 16px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }

@@ -1,32 +1,34 @@
 .chart {
-  margin: 8px;
+  margin: 8px 0;
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
 .row {
   display: flex;
-  margin: 4px;
+  align-items: center;
+  margin: 2px 0;
 }
 
 .index {
-  width: 8px;
+  width: 1ch;
 }
 
 .track {
-  width: 100%;
-  margin-left: 8px;
+  flex: 1;
+  margin: 0 8px;
 }
 
 .bar {
-  padding: 2px;
-  background-color: var(--rule);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
+  height: 8px;
+  background-color: var(--muted);
+}
+
+.count {
+  min-width: 3ch;
+  text-align: right;
 }
 
 .today {
   background-color: var(--correct);
-  color: var(--correct-text);
 }

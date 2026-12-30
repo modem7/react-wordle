@@ -16,6 +16,12 @@
   text-align: left;
 }
 
+.newWord {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
 .countdown {
   font-size: 18px;
   font-weight: 600;

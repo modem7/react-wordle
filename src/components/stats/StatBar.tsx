@@ -21,8 +21,8 @@ const StatItem = ({
 }) => {
   return (
     <div className={styles.item}>
-      <div className={styles.value}>{value}</div>
       <div className={styles.label}>{label}</div>
+      <div className={styles.value}>{value}</div>
     </div>
   )
 }

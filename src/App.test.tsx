@@ -108,6 +108,32 @@ test('closing a modal opened by keyboard returns focus to its button', async () 
   await waitFor(() => expect(document.activeElement).toBe(opener))
 })
 
+test('the settings toggles are switches', async () => {
+  const user = userEvent.setup()
+  // a saved game keeps the welcome modal away
+  saveTodaysGame([])
+  renderApp()
+
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  const darkMode = await screen.findByRole('switch', { name: /Dark Mode/ })
+  expect(darkMode).toHaveAttribute('aria-checked', 'true')
+  await user.click(darkMode)
+
+  expect(darkMode).toHaveAttribute('aria-checked', 'false')
+  expect(localStorage.getItem('theme')).toBe('light')
+})
+
+test('the modal close button is named', async () => {
+  const user = userEvent.setup()
+  saveTodaysGame([])
+  renderApp()
+
+  await user.click(screen.getByRole('button', { name: 'Statistics' }))
+  await user.click(await screen.findByRole('button', { name: 'Close' }))
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
 test('a saved game for today is restored', () => {
   saveTodaysGame([solution])
   const { container } = renderApp()
@@ -156,14 +182,13 @@ test('the title and share text default to Reactle', async () => {
     false,
     false,
     false,
-    false,
     () => {},
     () => {}
   )
 
   expect(GAME_TITLE).toBe('Reactle')
   expect(writeText).toHaveBeenCalledWith(
-    `Reactle ${solutionIndex} 1/6\n\n🟩🟩🟩🟩🟩`
+    `Reactle ${solutionIndex} 1/6\n\n🟥🟥🟥🟥🟥`
   )
   vi.unstubAllEnvs()
 })

@@ -39,7 +39,6 @@ type Props = {
   handleShareFailure: () => void
   handleMigrateStatsButton: () => void
   isHardMode: boolean
-  isDarkMode: boolean
   isHighContrastMode: boolean
   numberOfGuessesMade: number
 }
@@ -57,7 +56,6 @@ export const StatsModal = ({
   handleShareFailure,
   handleMigrateStatsButton,
   isHardMode,
-  isDarkMode,
   isHighContrastMode,
   numberOfGuessesMade,
 }: Props) => {
@@ -94,7 +92,7 @@ export const StatsModal = ({
           <div className={styles.next}>
             {(!ENABLE_ARCHIVED_GAMES || isLatestGame) && (
               <div>
-                <h5>{NEW_WORD_TEXT}</h5>
+                <h5 className={styles.newWord}>{NEW_WORD_TEXT}</h5>
                 <Countdown
                   className={styles.countdown}
                   date={tomorrow}
@@ -125,7 +123,6 @@ export const StatsModal = ({
                   guesses,
                   isGameLost,
                   isHardMode,
-                  isDarkMode,
                   isHighContrastMode,
                   handleShareToClipboard,
                   handleShareFailure

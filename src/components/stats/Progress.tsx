@@ -20,10 +20,9 @@ export const Progress = ({
     <div className={styles.row}>
       <div className={styles.index}>{index + 1}</div>
       <div className={styles.track}>
-        <div style={{ width: `${8 + size}%` }} className={barClass}>
-          {label}
-        </div>
+        <div style={{ width: `${8 + size}%` }} className={barClass} />
       </div>
+      <div className={styles.count}>{label}</div>
     </div>
   )
 }

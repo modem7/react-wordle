@@ -19,6 +19,7 @@
   border-radius: 3px;
   background-color: var(--page);
   color: var(--text);
+  resize: vertical;
 }
 
 .code[aria-invalid='true'] {

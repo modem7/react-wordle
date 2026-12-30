@@ -3,11 +3,6 @@
   "extends": ["github>modem7/renovate-config"],
   "packageRules": [
     {
-      "description": "Tailwind stays on 3 until it is replaced",
-      "matchPackageNames": ["tailwindcss"],
-      "allowedVersions": "<4"
-    },
-    {
       "description": "ua-parser-js 2.x is AGPL",
       "matchPackageNames": ["ua-parser-js"],
       "allowedVersions": "<2"

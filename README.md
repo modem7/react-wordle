@@ -5,7 +5,7 @@
 [![CI](https://github.com/modem7/react-wordle/actions/workflows/ci.yml/badge.svg)](https://github.com/modem7/react-wordle/actions/workflows/ci.yml)
 [![GitHub last commit](https://img.shields.io/github/last-commit/modem7/react-wordle)](https://github.com/modem7/react-wordle/commits/master)
 
-Reactle, a Dockerised daily word game built with React, TypeScript, Vite and Tailwind CSS.
+Reactle, a Dockerised daily word game built with React, TypeScript, Vite and CSS Modules.
 
 [**Play it online**](https://modem7.github.io/react-wordle/)
 

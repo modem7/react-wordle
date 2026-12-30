@@ -66,8 +66,8 @@
 }
 
 .picker :global(.react-datepicker__day--selected) {
-  background-color: var(--text);
-  color: var(--panel);
+  background-color: var(--primary);
+  color: var(--primary-text);
 }
 
 .header {
