@@ -1,4 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>modem7/renovate-config"]
+  "extends": ["github>modem7/renovate-config"],
+  "packageRules": [
+    {
+      "description": "ua-parser-js 2.x is AGPL",
+      "matchPackageNames": ["ua-parser-js"],
+      "allowedVersions": "<2"
+    },
+    {
+      "description": "grapheme-splitter defines how words are split: held until checked by hand",
+      "matchPackageNames": ["grapheme-splitter"],
+      "allowedVersions": "1.0.4"
+    }
+  ]
 }

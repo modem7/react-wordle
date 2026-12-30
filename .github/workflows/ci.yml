@@ -25,4 +25,5 @@ jobs:
         env:
           TZ: Europe/London
       - run: npm run build
+      - run: docker run --rm -v "$PWD:/src" -w /src hadolint/hadolint:latest-alpine hadolint docker/Dockerfile
       - run: docker build -f docker/Dockerfile .
