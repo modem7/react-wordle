@@ -1,7 +1,6 @@
 .dockerignore
 .git*
 .vscode/
-CODE_OF_CONDUCT.md
 README.md
 build/
 docker/Dockerfile
