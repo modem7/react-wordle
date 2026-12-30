@@ -354,3 +354,15 @@ test('enter submits again once a modal has closed', async () => {
 
   expect(await screen.findByText('Not enough letters')).toBeInTheDocument()
 })
+
+test('a key under the board says what each tile colour means', () => {
+  renderApp()
+
+  const key = screen.getByRole('list', { name: 'Tile colours' })
+
+  expect(
+    within(key)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent)
+  ).toEqual(['Right spot', 'Wrong spot', 'Not in word'])
+})

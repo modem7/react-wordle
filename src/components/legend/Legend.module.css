@@ -1,0 +1,45 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 16px;
+  margin-top: 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* the swatch takes the tile's colour, so high contrast follows */
+.legend li::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.correct::before {
+  background-color: var(--correct);
+}
+
+.present::before {
+  background-color: var(--present);
+}
+
+.absent::before {
+  background-color: var(--absent);
+}
+
+@media (max-height: 650px) {
+  .legend {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+}

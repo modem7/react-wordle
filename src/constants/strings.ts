@@ -37,3 +37,7 @@ export const DATEPICKER_TITLE = 'Choose a past date'
 export const DATEPICKER_CHOOSE_TEXT = 'Choose'
 export const DATEPICKER_TODAY_TEXT = 'today'
 export const ARCHIVE_GAMEDATE_TEXT = 'Game date'
+
+export const LEGEND_CORRECT_TEXT = 'Right spot'
+export const LEGEND_PRESENT_TEXT = 'Wrong spot'
+export const LEGEND_ABSENT_TEXT = 'Not in word'

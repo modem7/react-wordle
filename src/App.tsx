@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
+import { Legend } from './components/legend/Legend'
 import { DatePickerModal } from './components/modals/DatePickerModal'
 import { InfoModal } from './components/modals/InfoModal'
 import { MigrateStatsModal } from './components/modals/MigrateStatsModal'
@@ -294,6 +295,7 @@ function App() {
               isRevealing={isRevealing}
               currentRowClassName={currentRowClass}
             />
+            <Legend />
           </div>
           <Keyboard
             onChar={onChar}
